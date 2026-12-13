@@ -27,6 +27,11 @@ const POST_FIELDS = `
   coverImage { asset, alt }
 `;
 
+/** CMS titles can carry stray spaces; they would leak into <title> and schema. */
+function cleanTitle(title: string) {
+  return (title ?? "").replace(/\s+/g, " ").trim();
+}
+
 /** Posts are fetched at request time and refreshed through route-level ISR. */
 export async function getPosts(): Promise<PostSummary[]> {
   if (!sanityClient) {
@@ -45,7 +50,9 @@ export async function getPosts(): Promise<PostSummary[]> {
       ] | order(publishedAt desc) { ${POST_FIELDS} }`,
     );
 
-    return posts.filter((post) => Boolean(post.slug?.trim()));
+    return posts
+      .filter((post) => Boolean(post.slug?.trim()))
+      .map((post) => ({ ...post, title: cleanTitle(post.title) }));
   } catch (error) {
     // A Sanity outage should not break the build; log and ship without posts.
     console.warn("[blog] Could not reach Sanity, building without posts.", error);
@@ -59,10 +66,11 @@ export async function getPost(slug: string): Promise<PostDetail | null> {
   }
 
   try {
-    return await sanityClient.fetch<PostDetail | null>(
+    const post = await sanityClient.fetch<PostDetail | null>(
       `*[_type == "post" && slug.current == $slug][0] { ${POST_FIELDS}, body }`,
       { slug },
     );
+    return post ? { ...post, title: cleanTitle(post.title) } : null;
   } catch (error) {
     console.warn(`[blog] Could not load post "${slug}".`, error);
     return null;

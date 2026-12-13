@@ -49,7 +49,6 @@ function useActiveSection(enabled: boolean) {
 
   React.useEffect(() => {
     if (!enabled) {
-      setActiveId(null);
       return;
     }
 
@@ -79,7 +78,9 @@ function useActiveSection(enabled: boolean) {
     return () => observer.disconnect();
   }, [enabled]);
 
-  return activeId;
+  // Off the home page no section is active; derived here instead of resetting
+  // state inside the effect (avoids an extra render).
+  return enabled ? activeId : null;
 }
 
 function NavLink({

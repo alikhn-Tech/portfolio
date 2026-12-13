@@ -34,11 +34,7 @@ export const metadata: Metadata = {
   // No `alternates.canonical` here on purpose: a canonical set in the root
   // layout is inherited by every route, which would point /blog, article
   // pages and 404s at the homepage. Each page declares its own.
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  // `robots` is set per page (INDEXABLE_ROBOTS), not here, so 404s stay noindex-only.
   icons: {
   icon: [{ url: asset("ali-khan-logo.png"), type: "image/png" }],
   shortcut: [{ url: asset("ali-khan-logo.png"), type: "image/png" }],

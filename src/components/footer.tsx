@@ -50,7 +50,7 @@ href: `mailto:${SITE.email}`,
   },
   {
     label: "Webistic",
-    href: "https://www.webistic.co/",
+    href: SITE.companyUrl,
     icon: (
       <svg
         viewBox="0 0 24 24"

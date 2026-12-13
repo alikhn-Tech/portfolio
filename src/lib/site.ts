@@ -36,7 +36,7 @@ export const SITE = {
   name: "Ali Khan",
   role: "Junior Software Engineer",
   company: "Webistic Marketing Solutions",
-  companyUrl: "https://webistic.co/",
+  companyUrl: "https://www.webistic.co/",
  email: "alikhan.contact@gmail.com",
   phoneDisplay: "+92 321 5720722",
   whatsappUrl: "https://wa.me/923215720722",

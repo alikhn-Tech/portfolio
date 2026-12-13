@@ -59,6 +59,7 @@ export function ProjectCard({
     href={href}
     target="_blank"
     rel="noreferrer"
+    aria-label={`${linkLabel}: ${title} (opens in a new tab)`}
     className="inline-flex items-center gap-2 font-medium text-gray-900 transition-colors hover:text-gray-600"
   >
     {linkLabel}
@@ -72,6 +73,7 @@ export function ProjectCard({
     <a
       href={downloadHref}
       download
+      aria-label={`${downloadLabel}: ${title} (PDF)`}
       className="inline-flex items-center gap-2 font-medium text-gray-900 transition-colors hover:text-gray-600"
     >
       {downloadLabel}

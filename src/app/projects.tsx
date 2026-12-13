@@ -12,7 +12,7 @@ const PROJECTS = [
   },
   {
     title: "Webistic Marketing Solutions",
-    href: "https://webistic.co/",
+    href: "https://www.webistic.co/",
     image: "/webistic-website.jpeg",
     imageAlt: "Webistic Marketing Solutions website homepage.",
     category: "Website Development",
@@ -43,7 +43,7 @@ const PROJECTS = [
   },
   {
     title: "Webistic Image Compressor",
-    href: "https://webisticimagecompressor.online/",
+    href: "https://www.webisticimagecompressor.online/",
     image: "/webisticimagecompressor.jpeg",
     imageAlt: "Webistic Image Compressor web application.",
     category: "Web Application Development",

@@ -4,8 +4,15 @@ import type { Metadata } from "next";
 
 // components
 import { Navbar, Footer } from "@/components";
-import { absoluteUrl, PERSON_ID, serializeJsonLd, WEBSITE_ID } from "@/lib/seo";
+import {
+  absoluteUrl,
+  INDEXABLE_ROBOTS,
+  PERSON_ID,
+  serializeJsonLd,
+  WEBSITE_ID,
+} from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { getPosts } from "@/lib/blog";
 
 // sections
 import Hero from "./hero";
@@ -15,9 +22,14 @@ import Projects from "./projects";
 import Workflow from "./workflow";
 import Resume from "./resume";
 import ContactForm from "./contact-form";
+import LatestPosts from "./latest-posts";
+
+/** Refresh the "Latest from the Blog" links at most every five minutes (ISR). */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/") },
+  robots: INDEXABLE_ROBOTS,
 };
 
 /** True when the file exists in `public/`. Checked per render so adding a file
@@ -41,9 +53,10 @@ const profilePage = {
   mainEntity: { "@id": PERSON_ID },
 };
 
-export default function Portfolio() {
+export default async function Portfolio() {
   const hasPhoto = inPublic(SITE.photo);
   const hasResume = inPublic(SITE.resume);
+  const latestPosts = (await getPosts()).slice(0, 3);
 
   return (
     <>
@@ -55,6 +68,7 @@ export default function Portfolio() {
         <Projects />
         <Workflow />
         <Resume hasResume={hasResume} />
+        <LatestPosts posts={latestPosts} />
         <ContactForm />
       </main>
       <Footer />

@@ -9,7 +9,10 @@ import {
   absoluteUrl,
   breadcrumbList,
   DEFAULT_OG_IMAGE,
+  INDEXABLE_ROBOTS,
+  PERSON_ID,
   serializeJsonLd,
+  WEBSITE_ID,
 } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -17,6 +20,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
   alternates: { canonical: absoluteUrl("/blog") },
+  robots: INDEXABLE_ROBOTS,
   openGraph: {
     type: "website",
     url: absoluteUrl("/blog"),
@@ -44,6 +48,29 @@ export const revalidate = 60;
 
 export default async function BlogIndexPage() {
   const posts = await getPosts();
+
+  /** The listing as a schema.org Blog, built only from published post data. */
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${absoluteUrl("/blog")}#blog`,
+    url: absoluteUrl("/blog"),
+    name: `Blog | ${SITE.name}`,
+    description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      "@id": `${absoluteUrl(`/blog/${post.slug}`)}#article`,
+      headline: post.title,
+      url: absoluteUrl(`/blog/${post.slug}`),
+      datePublished: post.publishedAt,
+      dateModified: post._updatedAt ?? post.publishedAt,
+      author: { "@id": PERSON_ID },
+    })),
+  };
 
   return (
     <>
@@ -143,6 +170,10 @@ export default async function BlogIndexPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogBreadcrumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogSchema) }}
       />
     </>
   );

@@ -11,6 +11,7 @@ import {
   absoluteUrl,
   breadcrumbList,
   DEFAULT_OG_IMAGE,
+  INDEXABLE_ROBOTS,
   PERSON_ID,
   serializeJsonLd,
   WEBSITE_ID,
@@ -47,7 +48,6 @@ export async function generateMetadata({
   if (!post) {
     return {
       title: "Post not found",
-      robots: { index: false, follow: true },
     };
   }
 
@@ -62,6 +62,7 @@ export async function generateMetadata({
     title: post.title,
     description,
     alternates: { canonical: url },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       type: "article",
       url,
@@ -141,12 +142,20 @@ export default async function PostPage({ params }: PageProps) {
               {post.title}
             </Typography>
 
-            <time
-              dateTime={post.publishedAt}
-              className="mt-4 block text-xs font-medium uppercase tracking-wide text-gray-500"
-            >
-              {formatPostDate(post.publishedAt)}
-            </time>
+            <p className="mt-4 text-xs font-medium uppercase tracking-wide text-gray-500">
+              By{" "}
+              <Link
+                href="/"
+                rel="author"
+                className="text-gray-900 underline-offset-4 hover:underline"
+              >
+                {SITE.name}
+              </Link>
+              <span aria-hidden="true"> · </span>
+              <time dateTime={post.publishedAt}>
+                {formatPostDate(post.publishedAt)}
+              </time>
+            </p>
 
             {cover ? (
               <Image

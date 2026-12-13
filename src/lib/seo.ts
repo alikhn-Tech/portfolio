@@ -10,6 +10,18 @@ export function absoluteUrl(pathname = "/") {
   return `${SITE_URL}${BASE_PATH}${clean}`;
 }
 
+/**
+ * Robots directives for real, indexable pages. Declared per page (not in the
+ * root layout) so 404 responses only carry the `noindex` tag Next.js adds;
+ * a layout-level value was inherited by the 404 page as a second, conflicting
+ * robots tag.
+ */
+export const INDEXABLE_ROBOTS = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large" },
+} as const;
+
 /** Site-wide fallback social image (1200×630, in `public/`). */
 export const DEFAULT_OG_IMAGE = {
   url: `${BASE_PATH}/og-image.png`,
@@ -42,8 +54,10 @@ export const personNode = {
     "Next.js",
     "React",
     "AI automation",
-    "n8n",
+    "AI calling agents",
     "WhatsApp automation",
+    "Workflow automation",
+    "n8n",
     "Google Ads",
   ],
 };

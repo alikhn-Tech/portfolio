@@ -1,11 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Navbar } from "@/components";
 import { buttonClassName, Typography } from "@/components/ui";
 
 /**
+ * No `robots` here: Next.js 16 already adds `<meta name="robots" content="noindex">`
+ * to every 404 response, and declaring it again produced a second robots tag.
+ */
+export const metadata: Metadata = {
+  title: "Page not found",
+};
+
+/**
  * Rendered for unmatched routes (and `notFound()` calls). Next serves this with
- * a 404 status and adds a `noindex` robots directive automatically, so no
- * metadata export is needed here.
+ * a 404 status.
  */
 export default function NotFound() {
   return (

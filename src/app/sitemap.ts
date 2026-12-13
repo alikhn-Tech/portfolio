@@ -19,7 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
 
   const published = posts.filter((post) => isValidSlug(post.slug));
-  const latestPost = published[0]?.publishedAt;
+  // Newest real edit across all posts, so /blog never looks older than a post.
+  const latestPost = published
+    .map((post) => post._updatedAt ?? post.publishedAt)
+    .filter(Boolean)
+    .sort()
+    .at(-1);
 
   const entries: MetadataRoute.Sitemap = [
     // Publicly indexable static pages. `/` deliberately has no `lastModified`:
@@ -42,7 +47,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // One entry per published post, keyed by its real Sanity slug.
     ...published.map((post) => ({
       url: `${base}/blog/${post.slug}`,
-      ...(post.publishedAt ? { lastModified: post.publishedAt } : {}),
+      // Last real edit in Sanity, so a revised post signals fresh content.
+      ...((post._updatedAt ?? post.publishedAt)
+        ? { lastModified: post._updatedAt ?? post.publishedAt }
+        : {}),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
