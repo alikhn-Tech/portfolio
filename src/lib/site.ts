@@ -34,7 +34,10 @@ export const SITE_URL = trimTrailingSlash(
 
 export const SITE = {
   name: "Ali Khan",
-  role: "Junior Software Engineer",
+  role: "Software Developer",
+  /** Full professional headline, matching Upwork, LinkedIn and GitHub. */
+  specialty: "SEO & AI Automation Specialist",
+  headline: "Software Developer | SEO & AI Automation Specialist",
   company: "Webistic Marketing Solutions",
   companyUrl: "https://www.webistic.co/",
  email: "contact@alikhn.com",
@@ -53,11 +56,12 @@ export const SITE = {
   resumeFilename: "Ali_Khan_Resume.pdf",
 
   description:
-    "Ali Khan is a Junior Software Engineer and Co-Founder at Webistic Marketing Solutions, working across web development, AI automation, and Google Ads.",
+    "Ali Khan: Software Developer and SEO & AI Automation Specialist. Websites, AI automation and Google Ads for small businesses in the UK, US and Canada.",
 
   keywords: [
     "Ali Khan",
-    "Junior Software Engineer",
+    "Software Developer",
+    "SEO & AI Automation Specialist",
     "Webistic Marketing Solutions",
     "web development",
     "Next.js developer",

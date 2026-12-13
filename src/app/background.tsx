@@ -28,7 +28,7 @@ export default function Background() {
             variant="lead"
             className="mx-auto max-w-3xl !text-black"
           >
-            I&apos;m a Junior Software Engineer and Co-Founder at Webistic
+            I&apos;m a Software Developer and Co-Founder at Webistic
             Marketing Solutions. My work brings together website development,
             AI automation, and digital advertising, with a focus on practical
             solutions for real business needs.

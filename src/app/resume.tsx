@@ -11,7 +11,7 @@ import { SITE, asset } from "@/lib/site";
 const RESUME_ITEMS = [
   {
     icon: BriefcaseIcon,
-    children: "Junior Software Engineer",
+    children: "Software Developer | SEO & AI Automation Specialist",
   },
   {
     icon: BriefcaseIcon,
@@ -38,7 +38,7 @@ export function Resume({ hasResume }: { hasResume: boolean }) {
             Professional Background
           </Typography>
           <Typography className="mb-4 mt-3 max-w-xl font-normal !text-gray-500">
-            I&apos;m a Junior Software Engineer and Co-Founder at Webistic
+            I&apos;m a Software Developer and Co-Founder at Webistic
             Marketing Solutions. My experience includes website projects and
             work in AI automation and Google Ads.
           </Typography>

@@ -1,18 +1,31 @@
-# Ali Khan — Portfolio
+# alikhn.com: Ali Khan's portfolio and blog
 
-Personal portfolio for **Ali Khan**, Junior Software Engineer and Co-Founder at
-[Webistic Marketing Solutions](https://webistic.co/). The Vercel deployment
-uses Next.js ISR for the blog; a separate static export is available for GitHub
-Pages.
+[![Live site](https://img.shields.io/badge/Live-www.alikhn.com-0A66C2?style=flat-square&logo=vercel&logoColor=white)](https://www.alikhn.com)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Sanity](https://img.shields.io/badge/Sanity_CMS-F03E2F?style=flat-square&logo=sanity&logoColor=white)
 
-Built with Next.js (App Router), React 19, Tailwind CSS and Heroicons. The
-default deployment supports ISR; static export is available for GitHub Pages.
+[![alikhn.com preview](public/og-image.png)](https://www.alikhn.com)
+
+The source code of [www.alikhn.com](https://www.alikhn.com), the portfolio and blog of
+**Ali Khan**, Software Developer and SEO & AI Automation Specialist, and Co-Founder of
+[Webistic Marketing Solutions](https://www.webistic.co/).
+
+## Highlights
+
+- **Fast, static-first Next.js App Router site** with a Sanity-powered blog served through ISR, so new posts go live without a redeploy
+- **Technical SEO built in**: per-page metadata, canonical URLs, sitemap, robots rules and JSON-LD structured data (Person, Organization, Article)
+- **Accessible, responsive UI** built from a small in-repo Tailwind component kit, with no heavy UI library
+- **No-backend contact flow** that hands enquiries straight to WhatsApp
+- **Single source of truth** for personal details in `src/lib/site.ts`
 
 ## Stack
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router, ISR for the blog) |
+| Framework | Next.js 16 (App Router, ISR for the blog) |
 | UI runtime | React 19 |
 | Styling | Tailwind CSS + a small in-repo component kit (`src/components/ui`) |
 | CMS | Sanity (project `utmnj4rd`) — content fetched at request time |

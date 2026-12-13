@@ -69,7 +69,7 @@ def build_og_image() -> None:
     draw.text((80, 210), "Ali Khan", font=load_font("bold", 92), fill=INK)
     draw.text(
         (80, 330),
-        "Junior Software Engineer",
+        "Software Developer",
         font=load_font("regular", 44),
         fill=(55, 65, 81),
     )

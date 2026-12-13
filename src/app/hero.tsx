@@ -46,6 +46,9 @@ function Hero({ hasPhoto }: { hasPhoto: boolean }) {
             className="mb-4 text-2xl !leading-tight !text-black lg:text-4xl"
           >
             {SITE.role}
+            <span className="mt-2 block text-xl font-normal !leading-snug text-gray-700 lg:text-2xl">
+              {SITE.specialty}
+            </span>
           </Typography>
 
           <Typography
