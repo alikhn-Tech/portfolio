@@ -8,7 +8,7 @@ import React from "react";
  * It exists so visitors can feel how a booking chatbot behaves.
  */
 
-type Step = {
+export type Step = {
   /** Bot messages for this step. `{name}`, `{service}`, `{day}`, `{time}` are filled in. */
   say: string[];
   options?: Array<{ label: string; next: string; set?: Record<string, string> }>;
@@ -21,7 +21,7 @@ type Step = {
 export type DemoScenario = {
   business: string;
   subtitle: string;
-  theme: "whatsapp" | "website";
+  theme: "whatsapp" | "website" | "call";
   steps: Record<string, Step>;
   /** Lower-case words in free text that jump to a step. */
   keywords: Array<{ words: string[]; next: string }>;
@@ -37,7 +37,7 @@ const OFF_TOPIC_STEP = "offtopic";
  * anything else already falls back to the menu; this list makes the refusal
  * explicit for the most common off-topic asks.
  */
-const OFF_TOPIC = [
+export const OFF_TOPIC = [
   "bitcoin", "crypto", "stock", "invest", "loan", "betting", "gambl", "casino",
   "weather", "news", "politic", "election", "religio", "medical", "doctor",
   "diagnos", "lawyer", "legal advice", "homework", "essay", "assignment",
@@ -47,7 +47,7 @@ const OFF_TOPIC = [
 ];
 
 /** True when `word` appears at the start of a word in `text`. */
-function hasWord(text: string, word: string) {
+export function hasWord(text: string, word: string) {
   let at = text.indexOf(word);
   while (at !== -1) {
     if (at === 0 || !/[a-z0-9]/.test(text[at - 1])) {
@@ -59,7 +59,7 @@ function hasWord(text: string, word: string) {
 }
 const FALLBACK = "fallback";
 
-function fill(text: string, data: Record<string, string>) {
+export function fill(text: string, data: Record<string, string>) {
   return text.replace(/\{(\w+)\}/g, (_, key: string) => data[key] ?? "");
 }
 

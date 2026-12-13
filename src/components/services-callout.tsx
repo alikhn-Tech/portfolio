@@ -11,6 +11,11 @@ export const SERVICE_PAGES = [
     href: "/services/ai-chatbot-for-business",
     text: "A website or WhatsApp assistant that answers from your own information and captures leads.",
   },
+  {
+    title: "AI receptionist for phone calls",
+    href: "/services/ai-receptionist",
+    text: "Answers your phone 24/7, books appointments and takes messages.",
+  },
 ] as const;
 
 /**
@@ -30,10 +35,10 @@ export function ServicesCallout({ className = "" }: { className?: string }) {
         Try a live demo
       </p>
       <p className="mb-6 text-gray-300">
-        Want this for your business? Each page has a demo chatbot you can try
+        Want this for your business? Each page has a demo you can try
         right now.
       </p>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICE_PAGES.map((page) => (
           <li key={page.href}>
             <Link

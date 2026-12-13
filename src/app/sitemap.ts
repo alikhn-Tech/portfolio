@@ -55,6 +55,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${base}/services/ai-receptionist`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     // One entry per published post, keyed by its real Sanity slug.
     ...published.map((post) => ({
       url: `${base}/blog/${post.slug}`,

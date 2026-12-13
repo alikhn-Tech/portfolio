@@ -108,6 +108,7 @@ const page: ServicePageContent = {
       label: "Lead follow-up automation for US home service businesses (blog)",
       href: "/blog/lead-follow-up-automation-home-services-n8n",
     },
+    { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     { label: "Selected projects", href: "/#projects" },
   ],
 };

@@ -14,6 +14,7 @@ import {
 } from "@/lib/seo";
 import { asset, BASE_PATH, SITE } from "@/lib/site";
 import { DemoChat, type DemoScenario } from "./demo-chat";
+import { DemoCall } from "./demo-call";
 
 export interface ServiceSection {
   heading: string;
@@ -46,6 +47,8 @@ export interface ServicePageContent {
   eyebrow: string;
   h1: string;
   intro: string;
+  /** Main hero button text. */
+  ctaLabel?: string;
   /** Three short trust points shown under the hero buttons. */
   highlights: string[];
   sections: ServiceSection[];
@@ -112,9 +115,15 @@ function splitStep(text: string) {
  */
 export function ServicePage({ page }: { page: ServicePageContent }) {
   const url = absoluteUrl(page.path);
-  const isWhatsApp = page.demo?.scenario.theme === "whatsapp";
-  const accentText = isWhatsApp ? "text-[#25D366]" : "text-sky-400";
-  const accentBg = isWhatsApp ? "bg-[#25D366]/15 text-[#128C7E]" : "bg-sky-100 text-sky-700";
+  const theme = page.demo?.scenario.theme ?? "website";
+  const isWhatsApp = theme === "whatsapp";
+  const accentText = isWhatsApp ? "text-[#25D366]" : theme === "call" ? "text-indigo-300" : "text-sky-400";
+  const accentBg = isWhatsApp
+    ? "bg-[#25D366]/15 text-[#128C7E]"
+    : theme === "call"
+      ? "bg-indigo-100 text-indigo-700"
+      : "bg-sky-100 text-sky-700";
+  const glow = isWhatsApp ? "bg-[#25D366]/20" : theme === "call" ? "bg-indigo-500/25" : "bg-sky-500/20";
 
   const breadcrumbs = breadcrumbList([
     { name: "Home", path: "/" },
@@ -159,9 +168,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           <div className="container relative mx-auto overflow-hidden rounded-3xl bg-gray-950 px-6 py-12 text-white sm:px-10 lg:py-16">
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-3xl ${
-                isWhatsApp ? "bg-[#25D366]/20" : "bg-sky-500/20"
-              }`}
+              className={`pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-3xl ${glow}`}
             />
             <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
               <div>
@@ -190,7 +197,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                     href={`${BASE_PATH}/#contact`}
                     className={buttonClassName({ color: "white", size: "lg" })}
                   >
-                    Get a chatbot like this
+                    {page.ctaLabel ?? "Get a chatbot like this"}
                   </a>
                   <a
                     href={SITE.whatsappUrl}
@@ -220,7 +227,11 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                     </span>
                     {page.demo.heading}
                   </p>
-                  <DemoChat scenario={page.demo.scenario} />
+                  {theme === "call" ? (
+                    <DemoCall scenario={page.demo.scenario} />
+                  ) : (
+                    <DemoChat scenario={page.demo.scenario} />
+                  )}
                   <p className="mx-auto mt-3 max-w-md text-center text-xs text-gray-400">
                     {page.demo.text}
                   </p>
@@ -267,7 +278,6 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                 <figure className="mx-auto w-full max-w-sm">
                   <video
                     controls
-                    muted
                     playsInline
                     preload="none"
                     poster={asset(page.demo.video.poster)}

@@ -29,6 +29,19 @@ const page: ServicePageContent = {
       ],
     },
     {
+      heading: "Who it's for",
+      paragraphs: [
+        "A WhatsApp chatbot suits almost any small business that gets messages from customers every day:",
+      ],
+      items: [
+        "Barbers and hair salons: bookings, prices and reminders, without stopping mid-cut.",
+        "Doctors, dentists and clinics: appointment requests, opening hours and reminders that reduce no-shows.",
+        "Fast food, takeaways and food courts: menus, opening times, order questions and collection times.",
+        "Driving instructors, tutors and other appointment-based services.",
+        "Shops and local services that answer the same questions again and again.",
+      ],
+    },
+    {
       heading: "Appointment booking and reminders on WhatsApp",
       paragraphs: [
         "For appointment-based businesses such as salons, barbers, driving instructors, clinics and tutors, booking is often where most of the back-and-forth happens. A WhatsApp booking flow can ask the right questions, check the options you offer and confirm the request in one conversation.",
@@ -109,6 +122,7 @@ const page: ServicePageContent = {
       href: "/blog/lead-follow-up-automation-home-services-n8n",
     },
     { label: "n8n vs Zapier for UK small businesses (blog)", href: "/blog/n8n-vs-zapier-uk-small-business" },
+    { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     { label: "Selected projects", href: "/#projects" },
   ],
 };

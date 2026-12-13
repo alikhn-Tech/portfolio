@@ -41,6 +41,7 @@ const SKILLS = [
 const SERVICE_LINKS = [
   { label: "WhatsApp chatbot for small businesses", href: "/services/whatsapp-chatbot" },
   { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+  { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
 ];
 
 /**
