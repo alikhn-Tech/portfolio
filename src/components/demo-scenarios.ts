@@ -211,87 +211,89 @@ export const websiteAssistantDemo: DemoScenario = {
 };
 
 const callMenu = [
-  { label: "Book a lesson", next: "book" },
-  { label: "How much are lessons?", next: "prices" },
-  { label: "Leave a message", next: "message" },
-  { label: "Speak to the instructor", next: "human" },
+  { label: "Book a lesson", next: "book", match: ["book", "lesson", "appointment"] },
+  { label: "How much are lessons?", next: "prices", match: ["price", "cost", "how much", "charge"] },
+  { label: "Leave a message", next: "message", match: ["message", "call back", "callback"] },
+  { label: "Speak to the instructor", next: "human", match: ["instructor", "speak to", "talk to", "person", "human"] },
+];
+
+const yesNo = (yes: string, no: string) => [
+  { label: "Yes", next: yes, match: ["yes", "yeah", "yep", "sure", "please", "ok", "okay"] },
+  { label: "No", next: no, match: ["no", "nope", "not now", "that's all", "that is all", "nothing"] },
 ];
 
 /**
- * Phone receptionist demo for a made-up driving school. Prices, times and
- * names are example data only.
+ * Voice-call receptionist for a made-up driving school. The business name,
+ * prices and times are example data; the page says so outside the call.
  */
 export const receptionistCallDemo: DemoScenario = {
-  business: "Demo Driving School",
-  subtitle: "Example business · AI receptionist",
+  business: "Bright Start Driving School",
+  subtitle: "AI receptionist",
   theme: "call",
   steps: {
     start: {
       say: [
-        "Hello, thanks for calling Demo Driving School. I'm the virtual receptionist.",
+        "Hello, thanks for calling Bright Start Driving School. I'm the AI receptionist.",
         "I can book a lesson, tell you our prices, or take a message for the instructor. How can I help?",
       ],
       options: callMenu,
     },
     prices: {
       say: [
-        "Lessons are £32 an hour, and a block of ten hours is £300. These are example prices for this demo.",
+        "Lessons are £32 an hour, and a block of ten hours is £300.",
         "Would you like to book a lesson?",
       ],
-      options: [
-        { label: "Yes, book a lesson", next: "book" },
-        { label: "No thanks", next: "anything" },
-      ],
+      options: yesNo("book", "anything"),
     },
     book: {
       say: ["Of course. Are you a complete beginner, or have you had lessons before?"],
       options: [
-        { label: "Complete beginner", next: "day", set: { level: "beginner" } },
-        { label: "I've had some lessons", next: "day", set: { level: "refresher" } },
+        { label: "I'm a beginner", next: "day", set: { level: "beginner" }, match: ["beginner", "first", "never", "new", "complete"] },
+        { label: "I've had lessons", next: "day", set: { level: "refresher" }, match: ["had lessons", "before", "some", "experience", "refresher", "yes"] },
       ],
     },
     day: {
-      say: ["Great. Which day suits you best?"],
+      say: ["Great. Which day suits you best, Thursday or Saturday?"],
       options: [
-        { label: "Thursday", next: "time", set: { day: "Thursday" } },
-        { label: "Saturday", next: "time", set: { day: "Saturday" } },
+        { label: "Thursday", next: "time", set: { day: "Thursday" }, match: ["thursday"] },
+        { label: "Saturday", next: "time", set: { day: "Saturday" }, match: ["saturday", "weekend"] },
       ],
     },
     time: {
       say: ["On {day} I have ten in the morning or two in the afternoon. Which would you like?"],
       options: [
-        { label: "10 am", next: "name", set: { time: "10 am" } },
-        { label: "2 pm", next: "name", set: { time: "2 pm" } },
+        { label: "10 am", next: "name", set: { time: "10 am" }, match: ["10", "ten", "morning", "a.m"] },
+        { label: "2 pm", next: "name", set: { time: "2 pm" }, match: ["2", "two", "afternoon", "p.m"] },
       ],
     },
     name: {
       say: ["Perfect. And what's your first name, please?"],
-      input: { key: "name", placeholder: "Type your first name", next: "confirm" },
+      input: { key: "name", placeholder: "Your first name", next: "confirm" },
     },
     confirm: {
       say: [
         "Thank you, {name}. You're booked for a two hour {level} lesson on {day} at {time}.",
-        "I'll send a text with the details now, and a reminder the day before. Is there anything else?",
+        "I'll text you the details now, and a reminder the day before. Is there anything else I can help with?",
       ],
       options: [
-        { label: "No, that's all", next: "bye" },
-        { label: "How much are lessons?", next: "prices" },
+        { label: "No, that's all", next: "bye", match: ["no", "nope", "that's all", "that is all", "nothing", "bye", "thanks", "thank you"] },
+        { label: "How much are lessons?", next: "prices", match: ["price", "cost", "how much"] },
       ],
       later: {
         note: "Text sent to the caller",
-        say: "Demo Driving School: {name}, your {level} lesson is booked for {day} at {time}. Reply C to cancel.",
+        say: "Bright Start Driving School: {name}, your {level} lesson is booked for {day} at {time}. Reply C to cancel.",
       },
     },
     message: {
       say: ["Sure. What's your first name, so the instructor knows who to call back?"],
-      input: { key: "name", placeholder: "Type your first name", next: "messageDone" },
+      input: { key: "name", placeholder: "Your first name", next: "messageDone" },
     },
     human: {
       say: [
         "The instructor is out on a lesson right now, so I can't put you through.",
         "I can take your name and they'll call you back today. What's your first name?",
       ],
-      input: { key: "name", placeholder: "Type your first name", next: "messageDone" },
+      input: { key: "name", placeholder: "Your first name", next: "messageDone" },
     },
     messageDone: {
       say: [
@@ -299,8 +301,8 @@ export const receptionistCallDemo: DemoScenario = {
         "Is there anything else I can help with?",
       ],
       options: [
-        { label: "No, that's all", next: "bye" },
-        { label: "Book a lesson", next: "book" },
+        { label: "No, that's all", next: "bye", match: ["no", "nope", "that's all", "nothing", "bye", "thanks"] },
+        { label: "Book a lesson", next: "book", match: ["book", "lesson"] },
       ],
       later: {
         note: "What the owner receives",
@@ -309,39 +311,41 @@ export const receptionistCallDemo: DemoScenario = {
     },
     anything: {
       say: ["No problem. Is there anything else I can help with today?"],
-      options: callMenu,
+      options: [
+        ...callMenu,
+        { label: "No, that's all", next: "bye", match: ["no", "nope", "that's all", "nothing", "bye"] },
+      ],
     },
     bye: {
-      say: ["Thanks for calling Demo Driving School. Have a great day. Goodbye!"],
-      options: [{ label: "Want an AI receptionist like this?", next: "hire" }],
+      say: ["Thanks for calling Bright Start Driving School. Have a great day. Goodbye!"],
     },
     hire: {
       say: [
-        "This demo was built by Ali Khan. He sets up AI receptionists and calling agents for real businesses, with your own phone number, calendar and tools.",
+        "This AI receptionist was set up by Ali Khan. He builds AI receptionists and calling agents for real businesses, with your own phone number, calendar and tools.",
         "Use the contact button on this page to talk about your business.",
       ],
-      options: [{ label: "Back to the menu", next: "start" }],
+      options: callMenu,
     },
     offtopic: {
       say: [
-        "Sorry, I can only help with Demo Driving School: lessons, prices, bookings and messages.",
+        "Sorry, I can only help with Bright Start Driving School: lessons, prices, bookings and messages. How can I help with those?",
       ],
       options: callMenu,
     },
     fallback: {
       say: [
-        "Sorry, I didn't quite catch that. I can book a lesson, tell you prices, or take a message.",
+        "Sorry, I didn't quite catch that. I can book a lesson, tell you our prices, or take a message.",
       ],
       options: callMenu,
     },
   },
   keywords: [
-    { words: ["ali khan", "who built", "who made", "a bot like", "receptionist like", "agent like", "build me"], next: "hire" },
-    { words: ["price", "cost", "how much", "£", "fee", "rate"], next: "prices" },
+    { words: ["ali khan", "who built", "who made", "who set", "receptionist like", "agent like", "build me", "for my business"], next: "hire" },
+    { words: ["price", "cost", "how much", "£", "fee"], next: "prices" },
     { words: ["book", "lesson", "appoint", "slot", "available"], next: "book" },
     { words: ["message", "call back", "call me", "callback"], next: "message" },
-    { words: ["instructor", "human", "person", "someone", "staff", "speak to"], next: "human" },
-    { words: ["bye", "that's all", "thanks", "thank you", "no thanks"], next: "bye" },
-    { words: ["hi", "hello", "hey", "menu", "start"], next: "start" },
+    { words: ["instructor", "human", "person", "someone", "speak to", "talk to"], next: "human" },
+    { words: ["bye", "that's all", "no thanks"], next: "bye" },
+    { words: ["hi", "hello", "hey", "menu", "start", "help"], next: "start" },
   ],
 };

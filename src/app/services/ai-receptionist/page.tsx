@@ -89,17 +89,17 @@ const page: ServicePageContent = {
     {
       question: "How much does it cost to run?",
       answer:
-        "A real phone agent has running costs: voice platforms and phone providers charge per minute of call time, plus a monthly fee for a phone number. The total depends on how many calls you get, so I estimate it for your business before we start. The demo on this page is free because it runs in your browser and makes no real call.",
+        "A real phone agent has running costs: voice platforms and phone providers charge per minute of call time, plus a monthly fee for a phone number. The total depends on how many calls you get, so I estimate it for your business before we start. The demo on this page is free because it runs in your browser and makes no real phone call.",
     },
     {
       question: "Will callers know they're talking to AI?",
       answer:
-        "They should. I set the agent up to introduce itself as a virtual receptionist and to offer a way to reach a person, which keeps trust with your customers.",
+        "They should. I set the agent up to introduce itself as an AI receptionist and to offer a way to reach a person, which keeps trust with your customers.",
     },
   ],
   demo: {
-    heading: "Live demo: call an example driving school",
-    text: "Press Call with your sound on. The receptionist answers out loud; reply by tapping an answer or typing.",
+    heading: "Live demo: call the AI receptionist",
+    text: "Demo with an example driving school: no real call or booking is made. Your speech is turned into text by your browser's own speech service (in Chrome, that is Google); this website stores nothing.",
     scenario: receptionistCallDemo,
     video: {
       src: "demos/ai-receptionist-demo.mp4",

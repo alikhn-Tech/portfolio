@@ -11,7 +11,13 @@ import React from "react";
 export type Step = {
   /** Bot messages for this step. `{name}`, `{service}`, `{day}`, `{time}` are filled in. */
   say: string[];
-  options?: Array<{ label: string; next: string; set?: Record<string, string> }>;
+  options?: Array<{
+    label: string;
+    next: string;
+    set?: Record<string, string>;
+    /** Spoken words that pick this option (voice demo). */
+    match?: string[];
+  }>;
   /** Ask for free text, store it under `key`, then go to `next`. */
   input?: { key: string; placeholder: string; next: string };
   /** A follow-up message shown after a pause (e.g. a reminder preview). */
