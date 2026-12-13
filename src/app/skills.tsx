@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Typography } from "@/components/ui";
 import { SkillCard } from "@/components";
 import { TechnologyBadgeEffect } from "@/components/technology-badge-effect";
@@ -34,6 +35,12 @@ const SKILLS = [
     children:
       "Managing digital advertising work, including Google Ads for a driving school in Birmingham, UK.",
   },
+];
+
+/** Dedicated service pages, linked from the "What I do" section. */
+const SERVICE_LINKS = [
+  { label: "WhatsApp chatbot for small businesses", href: "/services/whatsapp-chatbot" },
+  { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
 ];
 
 /**
@@ -76,6 +83,20 @@ export function Skills() {
           <SkillCard key={idx} variant="service" {...props} />
         ))}
       </div>
+      <nav
+        aria-label="Services"
+        className="container mx-auto mt-12 flex flex-wrap justify-center gap-4"
+      >
+        {SERVICE_LINKS.map(({ label, href }) => (
+          <Link
+            key={href}
+            href={href}
+            className="rounded-full border border-gray-300 px-5 py-2 text-sm font-medium text-gray-900 transition-colors hover:border-gray-900"
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       <div id="technology" className="container mx-auto scroll-mt-24 pt-20">
         <div className="mb-8 text-center">
           <Typography variant="h3" color="blue-gray" className="mb-3">

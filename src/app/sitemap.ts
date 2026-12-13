@@ -44,6 +44,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // Service pages: hand-written, so no lastModified (see `/` above).
+    {
+      url: `${base}/services/whatsapp-chatbot`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/services/ai-chatbot-for-business`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     // One entry per published post, keyed by its real Sanity slug.
     ...published.map((post) => ({
       url: `${base}/blog/${post.slug}`,
