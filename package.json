@@ -13,7 +13,7 @@
     "deploy:gh": "node scripts/gh-deploy.mjs"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   },
   "dependencies": {
     "@heroicons/react": "2.0.18",
