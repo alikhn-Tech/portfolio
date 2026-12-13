@@ -9,10 +9,10 @@ import { formatPostDate, getPost, getPostSlugs } from "@/lib/blog";
 import { imageUrlFor } from "@/lib/sanity";
 import {
   absoluteUrl,
+  authorRef,
   breadcrumbList,
   DEFAULT_OG_IMAGE,
   INDEXABLE_ROBOTS,
-  PERSON_ID,
   serializeJsonLd,
   WEBSITE_ID,
 } from "@/lib/seo";
@@ -108,8 +108,8 @@ export default async function PostPage({ params }: PageProps) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: post.publishedAt,
     dateModified: post._updatedAt ?? post.publishedAt,
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": PERSON_ID },
+    author: authorRef,
+    publisher: authorRef,
     image: [socialImage],
     isPartOf: { "@id": WEBSITE_ID },
     inLanguage: "en",

@@ -4,6 +4,7 @@ import { Roboto } from "next/font/google";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   DEFAULT_OG_IMAGE,
+  organizationNode,
   personNode,
   serializeJsonLd,
   websiteNode,
@@ -16,7 +17,9 @@ const roboto = Roboto({
   display: "swap",
 });
 
-const title = `${SITE.name} | ${SITE.role}`;
+// "Ali Khan" is a very common name, so the homepage title also names the
+// company, which tells search and AI engines which Ali Khan this is.
+const title = `${SITE.name} | ${SITE.role} & Co-Founder at Webistic`;
 const socialImage = asset("og-image.png");
 
 export const metadata: Metadata = {
@@ -69,7 +72,7 @@ export const viewport: Viewport = {
  */
 const siteGraph = {
   "@context": "https://schema.org",
-  "@graph": [websiteNode, personNode],
+  "@graph": [websiteNode, personNode, organizationNode],
 };
 
 export default function RootLayout({

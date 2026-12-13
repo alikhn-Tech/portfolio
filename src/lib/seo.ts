@@ -33,6 +33,20 @@ export const DEFAULT_OG_IMAGE = {
 /** Stable node identifiers so pages can cross-reference one entity graph. */
 export const PERSON_ID = `${SITE_URL}${BASE_PATH}/#person`;
 export const WEBSITE_ID = `${SITE_URL}${BASE_PATH}/#website`;
+/** The company lives on its own domain, so its node is keyed there. */
+export const ORGANIZATION_ID = `${SITE.companyUrl.replace(/\/+$/, "")}/#organization`;
+
+/**
+ * Author/publisher reference with the name and URL inline. Google's article
+ * guidelines ask for `author.name` and `author.url`; the `@id` still ties it
+ * to the full Person node in the site graph.
+ */
+export const authorRef = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: SITE.name,
+  url: `${SITE_URL}${BASE_PATH}/`,
+} as const;
 
 export const personNode = {
   "@type": "Person",
@@ -44,11 +58,7 @@ export const personNode = {
   email: `mailto:${SITE.email}`,
   image: `${SITE_URL}${BASE_PATH}/${SITE.photo}`,
   sameAs: [SITE.linkedinUrl, SITE.githubUrl],
-  worksFor: {
-    "@type": "Organization",
-    name: SITE.company,
-    url: SITE.companyUrl,
-  },
+  worksFor: { "@id": ORGANIZATION_ID },
   knowsAbout: [
     "Web development",
     "Next.js",
@@ -71,6 +81,16 @@ export const websiteNode = {
   inLanguage: "en",
   publisher: { "@id": PERSON_ID },
   author: { "@id": PERSON_ID },
+};
+
+/** The company Ali co-founded and works for, linked back to him as founder. */
+export const organizationNode = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: SITE.company,
+  url: SITE.companyUrl,
+  founder: { "@id": PERSON_ID },
+  employee: { "@id": PERSON_ID },
 };
 
 /**

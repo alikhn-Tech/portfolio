@@ -7,10 +7,10 @@ import { formatPostDate, getPosts } from "@/lib/blog";
 import { imageUrlFor } from "@/lib/sanity";
 import {
   absoluteUrl,
+  authorRef,
   breadcrumbList,
   DEFAULT_OG_IMAGE,
   INDEXABLE_ROBOTS,
-  PERSON_ID,
   serializeJsonLd,
   WEBSITE_ID,
 } from "@/lib/seo";
@@ -59,8 +59,8 @@ export default async function BlogIndexPage() {
     description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": PERSON_ID },
+    author: authorRef,
+    publisher: authorRef,
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       "@id": `${absoluteUrl(`/blog/${post.slug}`)}#article`,
@@ -68,7 +68,7 @@ export default async function BlogIndexPage() {
       url: absoluteUrl(`/blog/${post.slug}`),
       datePublished: post.publishedAt,
       dateModified: post._updatedAt ?? post.publishedAt,
-      author: { "@id": PERSON_ID },
+      author: authorRef,
     })),
   };
 
