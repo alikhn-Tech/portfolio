@@ -25,6 +25,29 @@ const nextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
   poweredByHeader: false,
+  // Posts removed from Sanity on 2026-12-13. They had been submitted to Google,
+  // so their URLs redirect permanently instead of returning 404.
+  ...(isStaticExport
+    ? {}
+    : {
+        async redirects() {
+          const toWhatsApp = "/blog/whatsapp-automation-small-business-n8n-ai";
+          const retired = {
+            "cloud-n8n-automation-workflows": toWhatsApp,
+            "ai-automation-changing-businesses": toWhatsApp,
+            "webistic-image-compressor-development": "/blog",
+            "website-grow-business-online": "/blog",
+            "do-you-need-a-website": "/blog",
+            "how-bluetooth-connects-phone-to-car": "/blog",
+            "javascript-backend-cluster-module": "/blog",
+          };
+          return Object.entries(retired).map(([slug, destination]) => ({
+            source: `/blog/${slug}`,
+            destination,
+            permanent: true,
+          }));
+        },
+      }),
 };
 
 module.exports = nextConfig;
