@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Footer, Navbar } from "@/components";
 import { PostBody } from "@/components/post-body";
 import { Typography } from "@/components/ui";
-import { formatPostDate, getPost, getPostSlugs } from "@/lib/blog";
+import { formatPostDate, getPost, getPostSlugs, getPosts } from "@/lib/blog";
+import { ServicesCallout } from "@/components/services-callout";
 import { imageUrlFor } from "@/lib/sanity";
 import {
   absoluteUrl,
@@ -91,6 +92,10 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
+  const morePosts = (await getPosts())
+    .filter((other) => other.slug && other.slug !== post.slug)
+    .slice(0, 3);
+
   const cover = imageUrlFor(post.coverImage, { width: 1600, height: 900 });
   const url = absoluteUrl(`/blog/${post.slug}`);
   const description = postDescription(post);
@@ -173,14 +178,35 @@ export default async function PostPage({ params }: PageProps) {
               <PostBody value={post.body} title={post.title} />
             </div>
 
-            <div className="mt-16 border-t border-gray-200 pt-8">
+            <ServicesCallout className="mt-16" />
+
+            <nav aria-label="More posts" className="mt-12 border-t border-gray-200 pt-8">
+              {morePosts.length > 0 ? (
+                <>
+                  <Typography as="h2" variant="h5" color="blue-gray" className="mb-4">
+                    More posts
+                  </Typography>
+                  <ul className="mb-6 flex flex-col gap-3">
+                    {morePosts.map((other) => (
+                      <li key={other._id}>
+                        <Link
+                          href={`/blog/${other.slug}`}
+                          className="font-medium text-gray-900 underline-offset-4 hover:underline"
+                        >
+                          {other.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
               <Link
                 href="/blog"
                 className="text-sm font-medium text-gray-900 underline underline-offset-4"
               >
-                Read more posts
+                All posts
               </Link>
-            </div>
+            </nav>
           </div>
         </article>
       </main>

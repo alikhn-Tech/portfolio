@@ -23,6 +23,12 @@ const NAV_MENU = [
   { name: "Blog", href: "/blog" },
 ];
 
+/** Service pages, shown under "Services" in both menus. */
+const SERVICE_MENU = [
+  { name: "WhatsApp chatbot", href: "/services/whatsapp-chatbot" },
+  { name: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+];
+
 const SECTION_HREFS = NAV_MENU.filter((item) => item.href.startsWith("#"));
 
 /**
@@ -131,6 +137,7 @@ export function Navbar() {
   const onHome =
     pathname === "/" || pathname === `${BASE_PATH}/` || pathname === BASE_PATH;
   const activeSection = useActiveSection(onHome);
+  const onServices = pathname.startsWith("/services");
 
   const activeHref = onHome
     ? activeSection
@@ -171,6 +178,33 @@ export function Navbar() {
                   />
                 </li>
               ))}
+              <li className="group relative">
+                <Link
+                  href={SERVICE_MENU[0].href}
+                  aria-haspopup="true"
+                  className={`nav-link inline-flex items-center gap-1 text-sm font-medium text-white${
+                    onServices ? " is-active" : ""
+                  }`}
+                  aria-current={onServices ? "page" : undefined}
+                >
+                  Services
+                  <span aria-hidden="true" className="text-[10px]">▾</span>
+                </Link>
+                <ul className="invisible absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <li className="rounded-xl bg-black p-2 shadow-lg">
+                    {SERVICE_MENU.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={pathname === item.href ? "page" : undefined}
+                        className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10 focus-visible:bg-white/10"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </li>
+                </ul>
+              </li>
             </ul>
           </nav>
 
@@ -224,6 +258,23 @@ export function Navbar() {
                     />
                   </li>
                 ))}
+                <li>
+                  <p className="text-sm font-medium text-white/60">Services</p>
+                  <ul className="mt-2 flex flex-col gap-3 border-l border-white/20 pl-4">
+                    {SERVICE_MENU.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={closeMenu}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className="nav-link text-sm font-medium text-white"
+                        >
+                          {item.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
                 <li>
                   <a
                     href={navHref("#contact")}

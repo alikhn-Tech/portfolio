@@ -15,6 +15,7 @@ import {
   WEBSITE_ID,
 } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { ServicesCallout } from "@/components/services-callout";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -163,6 +164,8 @@ export default async function BlogIndexPage() {
                 })}
               </ul>
             )}
+
+            <ServicesCallout className="mt-16" />
           </div>
         </section>
       </main>

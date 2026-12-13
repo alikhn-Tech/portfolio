@@ -100,6 +100,14 @@ const page: ServicePageContent = {
       label: "WhatsApp automation for small businesses with n8n and AI (blog)",
       href: "/blog/whatsapp-automation-small-business-n8n-ai",
     },
+    {
+      label: "Bilingual English-French AI chatbot for Canadian businesses (blog)",
+      href: "/blog/bilingual-ai-chatbot-canada-english-french",
+    },
+    {
+      label: "Lead follow-up automation for US home service businesses (blog)",
+      href: "/blog/lead-follow-up-automation-home-services-n8n",
+    },
     { label: "Selected projects", href: "/#projects" },
   ],
 };

@@ -104,6 +104,11 @@ const page: ServicePageContent = {
       label: "WhatsApp automation for small businesses with n8n and AI (blog)",
       href: "/blog/whatsapp-automation-small-business-n8n-ai",
     },
+    {
+      label: "Lead follow-up automation for US home service businesses (blog)",
+      href: "/blog/lead-follow-up-automation-home-services-n8n",
+    },
+    { label: "n8n vs Zapier for UK small businesses (blog)", href: "/blog/n8n-vs-zapier-uk-small-business" },
     { label: "Selected projects", href: "/#projects" },
   ],
 };

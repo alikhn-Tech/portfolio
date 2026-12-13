@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { buttonClassName, Typography } from "@/components/ui";
 import { SITE, asset } from "@/lib/site";
 
@@ -75,6 +76,17 @@ function Hero({ hasPhoto }: { hasPhoto: boolean }) {
               Get in touch
             </a>
           </div>
+          <Link
+            href="/services/whatsapp-chatbot#demo"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-2 text-sm font-medium text-[#0b6b45] transition-colors hover:bg-[#25D366]/20"
+          >
+            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#25D366]" />
+            </span>
+            Try the live chatbot demo
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div className="hero-portrait relative h-[28rem] w-full overflow-hidden rounded-xl bg-gray-100 sm:h-[36rem]">

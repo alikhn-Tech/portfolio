@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import { Typography } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
@@ -68,12 +69,32 @@ href: `mailto:${SITE.email}`,
   },
 ];
 
+const SITE_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "WhatsApp chatbot", href: "/services/whatsapp-chatbot" },
+  { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/#contact" },
+];
+
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
     <footer className="mt-10 px-8 pt-12">
       <div className="container mx-auto">
+        <nav aria-label="Site pages" className="border-t border-gray-200 py-6">
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600">
+            {SITE_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="underline-offset-4 hover:text-gray-900 hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex flex-col items-center justify-between gap-6 border-t border-gray-200 py-6 md:flex-row">
           <Typography className="text-center font-normal !text-gray-700">
             &copy; {CURRENT_YEAR} {SITE.name}
