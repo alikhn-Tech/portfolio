@@ -18,7 +18,7 @@ import { SITE } from "@/lib/site";
 import { ServicesCallout } from "@/components/services-callout";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog: Web Development and AI Automation",
   description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
   alternates: { canonical: absoluteUrl("/blog") },
   robots: INDEXABLE_ROBOTS,

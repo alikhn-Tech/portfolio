@@ -59,8 +59,10 @@ export async function generateMetadata({
     ? { url: cover, width: 1200, height: 630, alt: post.coverImage?.alt ?? post.title }
     : { ...DEFAULT_OG_IMAGE };
 
+  // Skip the " | Ali Khan" suffix when it would push the title past ~60 characters.
+  const fullTitle = `${post.title} | ${SITE.name}`;
   return {
-    title: post.title,
+    title: fullTitle.length > 60 ? { absolute: post.title } : post.title,
     description,
     alternates: { canonical: url },
     robots: INDEXABLE_ROBOTS,

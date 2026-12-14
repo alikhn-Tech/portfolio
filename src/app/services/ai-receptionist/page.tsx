@@ -9,7 +9,7 @@ const page: ServicePageContent = {
   path: "/services/ai-receptionist",
   metaTitle: "AI Receptionist for Small Businesses",
   metaDescription:
-    "An AI receptionist and calling agent for small businesses: answers phone calls 24/7, books appointments, takes messages and sends you a summary. Try the free voice demo.",
+    "An AI receptionist for small businesses: answers phone calls 24/7, books appointments, takes messages and sends you a summary. Try the free voice demo.",
   name: "AI receptionist",
   eyebrow: "AI calling agent",
   h1: "AI receptionist for small businesses",

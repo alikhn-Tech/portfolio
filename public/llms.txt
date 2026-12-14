@@ -1,0 +1,21 @@
+# Ali Khan
+
+> Ali Khan is a Software Developer and SEO & AI Automation Specialist, and Co-Founder of Webistic Marketing Solutions. He works on websites, AI and workflow automation (n8n, WhatsApp, chatbots) and Google Ads for small businesses in the UK, US and Canada.
+
+## Services
+
+- [WhatsApp chatbot for small businesses](https://www.alikhn.com/services/whatsapp-chatbot): automatic replies, booking requests, reminders and lead capture
+- [AI chatbot for business](https://www.alikhn.com/services/ai-chatbot-for-business): website or WhatsApp assistant that hands over to a person when needed
+- [AI receptionist for small businesses](https://www.alikhn.com/services/ai-receptionist): answers phone calls 24/7, books appointments, takes messages and sends a summary
+
+## Work and writing
+
+- [Portfolio](https://www.alikhn.com/): selected projects, background and how a project works
+- [Blog](https://www.alikhn.com/blog): guides on web development, AI automation and digital marketing
+
+## Contact
+
+- Email: contact@alikhn.com
+- LinkedIn: https://www.linkedin.com/in/alikhan-tech
+- GitHub: https://github.com/alikhn-Tech
+- Company: https://www.webistic.co/

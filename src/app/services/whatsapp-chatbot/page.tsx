@@ -9,7 +9,7 @@ const page: ServicePageContent = {
   path: "/services/whatsapp-chatbot",
   metaTitle: "WhatsApp Chatbot for Small Businesses",
   metaDescription:
-    "A WhatsApp chatbot for small businesses: automatic replies to common questions, appointment booking and reminders, and lead capture, built with the official WhatsApp Business Platform, n8n and AI.",
+    "A WhatsApp chatbot for small businesses: automatic replies, appointment booking and reminders, and lead capture, built on the official WhatsApp Business API.",
   name: "WhatsApp chatbot",
   eyebrow: "Service",
   h1: "WhatsApp chatbot for small businesses",

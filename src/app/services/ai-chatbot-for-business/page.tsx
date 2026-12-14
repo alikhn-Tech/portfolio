@@ -9,7 +9,7 @@ const page: ServicePageContent = {
   path: "/services/ai-chatbot-for-business",
   metaTitle: "AI Chatbot for Business",
   metaDescription:
-    "AI chatbots for small and mid-size businesses: answer customer questions on your website or WhatsApp, capture leads and automate routine tasks, built with OpenAI or Claude and n8n.",
+    "AI chatbots for small and mid-size businesses: answer customer questions on your website or WhatsApp, capture leads and automate routine tasks.",
   name: "AI chatbot for business",
   eyebrow: "Service",
   h1: "AI chatbot for business",
