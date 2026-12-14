@@ -23,6 +23,7 @@ import Workflow from "./workflow";
 import Resume from "./resume";
 import ContactForm from "./contact-form";
 import LatestPosts from "./latest-posts";
+import Faq from "./faq";
 
 /** Refresh the "Latest from the Blog" links at most every five minutes (ISR). */
 export const revalidate = 300;
@@ -69,6 +70,7 @@ export default async function Portfolio() {
         <Workflow />
         <Resume hasResume={hasResume} />
         <LatestPosts posts={latestPosts} />
+        <Faq />
         <ContactForm />
       </main>
       <Footer />

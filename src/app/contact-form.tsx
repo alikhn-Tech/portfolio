@@ -42,15 +42,28 @@ export function ContactForm() {
     <section data-reveal id="contact" className="scroll-mt-24 px-8 py-16">
       <div className="container mx-auto mb-12 text-center">
         <Typography variant="h2" color="blue-gray" className="mb-4">
-          Get in Touch
+          Book a Free 20-Minute Audit
         </Typography>
 
         <Typography
           variant="lead"
           className="mx-auto w-full !text-gray-500 lg:w-7/12"
         >
-          Have a project, a role, or a question? Send a message on WhatsApp
-          and I&apos;ll get back to you.
+          Tell me about your business and what you want to fix: your
+          website, a manual task to automate, or your Google Ads. Send a
+          message on WhatsApp and I&apos;ll reply to set up a short call at a
+          time that suits you in the UK, US or Canada.
+        </Typography>
+
+        <Typography className="mt-4 text-sm font-normal !text-gray-500">
+          Prefer email? Write to{" "}
+          <a
+            href={`mailto:${SITE.email}`}
+            className="font-medium text-gray-900 underline"
+          >
+            {SITE.email}
+          </a>
+          .
         </Typography>
       </div>
 

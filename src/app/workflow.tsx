@@ -10,27 +10,27 @@ import { SkillCard } from "@/components";
 const STEPS = [
   {
     icon: LightBulbIcon,
-    title: "Understand",
+    title: "1. Free 20-minute audit",
     children:
-      "Start by understanding the business need, users, and goals for the work.",
+      "A short call about your business, your website and what takes up your time, so we agree what is worth fixing first.",
   },
   {
     icon: ClipboardDocumentListIcon,
-    title: "Plan",
+    title: "2. Fixed written quote",
     children:
-      "Outline a practical approach and identify the tools and requirements involved.",
+      "You get a written scope and a fixed price before any work starts. Payment is 50% upfront and 50% on delivery.",
   },
   {
     icon: CodeBracketIcon,
-    title: "Build",
+    title: "3. Build in your time zone",
     children:
-      "Develop and implement the website, automation, or advertising work.",
+      "UK clients get live overlap during your working day. US and Canada clients get work done overnight, ready by morning.",
   },
   {
     icon: CheckCircleIcon,
-    title: "Review",
+    title: "4. Handover you own",
     children:
-      "Test the implementation, review it against the requirements, and make improvements.",
+      "Everything is tested, then handed over with simple docs. Your website, automations and ad accounts stay in your name.",
   },
 ];
 
@@ -48,8 +48,8 @@ export default function Workflow() {
           variant="lead"
           className="mx-auto w-full !text-gray-500 lg:w-8/12"
         >
-          A straightforward process, shaped around the requirements of each
-          project.
+          A clear process for small and mid-sized businesses in the UK, US
+          and Canada: no surprises on price, and you keep full ownership.
         </Typography>
       </div>
       <div className="container mx-auto grid grid-cols-1 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
