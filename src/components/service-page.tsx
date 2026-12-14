@@ -383,15 +383,16 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
               up your time. I will reply with an honest view of what can be
               automated and what it would involve.
             </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a href={`${BASE_PATH}/#contact`} className={buttonClassName({ color: "white", size: "lg" })}>
-                Contact me
-              </a>
+            <div className="flex justify-center">
               <a
-                href={`mailto:${SITE.email}`}
-                className={buttonClassName({ variant: "outlined", color: "white", size: "lg" })}
+                href={`${BASE_PATH}/#contact`}
+                className={buttonClassName({
+                  color: "white",
+                  size: "lg",
+                  className: "w-full max-w-xs py-5 text-base sm:w-auto sm:px-16",
+                })}
               >
-                {SITE.email}
+                Contact me
               </a>
             </div>
             <nav aria-label="Related pages" className="mt-10 border-t border-white/10 pt-6">
