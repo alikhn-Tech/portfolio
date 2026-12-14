@@ -16,6 +16,11 @@ export const SERVICE_PAGES = [
     href: "/services/ai-receptionist",
     text: "Answers your phone 24/7, books appointments and takes messages.",
   },
+  {
+    title: "Automated appointment reminders",
+    href: "/services/appointment-reminders",
+    text: "WhatsApp, SMS or email reminders from your own calendar, so fewer customers miss a booking.",
+  },
 ] as const;
 
 /**
@@ -38,7 +43,7 @@ export function ServicesCallout({ className = "" }: { className?: string }) {
         Want this for your business? Each page has a demo you can try
         right now.
       </p>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {SERVICE_PAGES.map((page) => (
           <li key={page.href}>
             <Link

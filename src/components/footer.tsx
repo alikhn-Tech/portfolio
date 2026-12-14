@@ -74,6 +74,7 @@ const SITE_LINKS = [
   { label: "WhatsApp chatbot", href: "/services/whatsapp-chatbot" },
   { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
   { label: "AI receptionist", href: "/services/ai-receptionist" },
+  { label: "Appointment reminders", href: "/services/appointment-reminders" },
   { label: "Projects", href: "/#projects" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },

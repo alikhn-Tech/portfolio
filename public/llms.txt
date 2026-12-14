@@ -7,6 +7,7 @@
 - [WhatsApp chatbot for small businesses](https://www.alikhn.com/services/whatsapp-chatbot): automatic replies, booking requests, reminders and lead capture
 - [AI chatbot for business](https://www.alikhn.com/services/ai-chatbot-for-business): website or WhatsApp assistant that hands over to a person when needed
 - [AI receptionist for small businesses](https://www.alikhn.com/services/ai-receptionist): answers phone calls 24/7, books appointments, takes messages and sends a summary
+- [Automated appointment reminders](https://www.alikhn.com/services/appointment-reminders): WhatsApp, SMS or email reminders connected to your calendar or booking tool
 
 ## Work and writing
 
