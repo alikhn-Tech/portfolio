@@ -15,6 +15,8 @@ import {
 import { asset, BASE_PATH, SITE } from "@/lib/site";
 import { DemoChat, type DemoScenario } from "./demo-chat";
 import { DemoCall } from "./demo-call";
+import { DemoBooking, type BookingScenario } from "./demo-booking";
+import { ServiceComparison } from "./service-comparison";
 
 export interface ServiceSection {
   heading: string;
@@ -29,6 +31,16 @@ export interface ServiceSection {
 export interface ServiceFaq {
   question: string;
   answer: string;
+}
+
+/** Human in the loop: what is automatic, what a person does, and the switch. */
+export interface ServiceHandoff {
+  heading: string;
+  intro: string;
+  auto: { title: string; items: string[] };
+  person: { title: string; items: string[] };
+  /** How the switch to a person happens. */
+  switchText: string;
 }
 
 export interface ServiceLink {
@@ -52,13 +64,14 @@ export interface ServicePageContent {
   /** Three short trust points shown under the hero buttons. */
   highlights: string[];
   sections: ServiceSection[];
+  handoff: ServiceHandoff;
   faqs: ServiceFaq[];
   related: ServiceLink[];
   /** Interactive scripted demo and an optional walkthrough video. */
   demo?: {
     heading: string;
     text: string;
-    scenario: DemoScenario;
+    scenario: DemoScenario | BookingScenario;
     /** Files in public/, e.g. `demos/whatsapp-chatbot-demo.mp4`. */
     video?: { src: string; poster: string; caption: string };
   };
@@ -101,6 +114,30 @@ function Check({ className = "" }: { className?: string }) {
   );
 }
 
+/** One colour per service, so the four pages are easy to tell apart. */
+const ACCENTS = {
+  whatsapp: {
+    accentText: "text-[#25D366]",
+    accentBg: "bg-[#25D366]/15 text-[#128C7E]",
+    glow: "bg-[#25D366]/20",
+  },
+  booking: {
+    accentText: "text-amber-400",
+    accentBg: "bg-amber-100 text-amber-800",
+    glow: "bg-amber-500/20",
+  },
+  website: {
+    accentText: "text-sky-400",
+    accentBg: "bg-sky-100 text-sky-700",
+    glow: "bg-sky-500/20",
+  },
+  call: {
+    accentText: "text-indigo-300",
+    accentBg: "bg-indigo-100 text-indigo-700",
+    glow: "bg-indigo-500/25",
+  },
+} as const;
+
 /** "Understand: we go through…" → ["Understand", "we go through…"]. */
 function splitStep(text: string) {
   const at = text.indexOf(":");
@@ -115,15 +152,8 @@ function splitStep(text: string) {
  */
 export function ServicePage({ page }: { page: ServicePageContent }) {
   const url = absoluteUrl(page.path);
-  const theme = page.demo?.scenario.theme ?? "website";
-  const isWhatsApp = theme === "whatsapp";
-  const accentText = isWhatsApp ? "text-[#25D366]" : theme === "call" ? "text-indigo-300" : "text-sky-400";
-  const accentBg = isWhatsApp
-    ? "bg-[#25D366]/15 text-[#128C7E]"
-    : theme === "call"
-      ? "bg-indigo-100 text-indigo-700"
-      : "bg-sky-100 text-sky-700";
-  const glow = isWhatsApp ? "bg-[#25D366]/20" : theme === "call" ? "bg-indigo-500/25" : "bg-sky-500/20";
+  const scenario = page.demo?.scenario;
+  const { accentText, accentBg, glow } = ACCENTS[scenario?.theme ?? "website"];
 
   const breadcrumbs = breadcrumbList([
     { name: "Home", path: "/" },
@@ -218,7 +248,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                 </ul>
               </div>
 
-              {page.demo ? (
+              {page.demo && scenario ? (
                 <div id="demo" className="scroll-mt-28">
                   <p className="mb-3 flex items-center justify-center gap-2 text-sm font-medium text-gray-300">
                     <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
@@ -227,10 +257,12 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                     </span>
                     {page.demo.heading}
                   </p>
-                  {theme === "call" ? (
-                    <DemoCall scenario={page.demo.scenario} />
+                  {scenario.theme === "booking" ? (
+                    <DemoBooking scenario={scenario} />
+                  ) : scenario.theme === "call" ? (
+                    <DemoCall scenario={scenario} />
                   ) : (
-                    <DemoChat scenario={page.demo.scenario} />
+                    <DemoChat scenario={scenario} />
                   )}
                   <p className="mx-auto mt-3 max-w-md text-center text-xs text-gray-400">
                     {page.demo.text}
@@ -319,6 +351,46 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           </section>
         ) : null}
 
+        {/* Human in the loop: the automatic part and the person's part. */}
+        <section id="handoff" className="scroll-mt-24 px-8 pt-20">
+          <div className="container mx-auto max-w-6xl">
+            <Typography as="h2" variant="h2" color="blue-gray" className="mb-4 max-w-2xl text-3xl sm:text-4xl">
+              {page.handoff.heading}
+            </Typography>
+            <Typography className="mb-10 max-w-2xl font-normal !text-gray-600">
+              {page.handoff.intro}
+            </Typography>
+            <div className="grid gap-5 md:grid-cols-2">
+              {[page.handoff.auto, page.handoff.person].map((side, index) => (
+                <div
+                  key={side.title}
+                  className={`rounded-2xl p-6 sm:p-8 ${
+                    index === 0
+                      ? "border border-gray-200 bg-white text-gray-700"
+                      : "bg-gray-900 text-gray-100"
+                  }`}
+                >
+                  <h3 className={`mb-4 text-xl font-semibold ${index === 0 ? "text-gray-900" : "text-white"}`}>
+                    {side.title}
+                  </h3>
+                  <ul className="flex flex-col gap-3">
+                    {side.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 max-w-3xl leading-relaxed text-gray-700">
+              <strong className="text-gray-900">How the switch happens:</strong>{" "}
+              {page.handoff.switchText}
+            </p>
+          </div>
+        </section>
+
         {/* Longer explanations: heading left, text right. */}
         <section className="px-8 py-20">
           <div className="container mx-auto flex max-w-6xl flex-col gap-16">
@@ -349,8 +421,10 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           </div>
         </section>
 
+        <ServiceComparison current={page.path} />
+
         {/* FAQ as accordions. */}
-        <section className="px-8 pb-20">
+        <section className="px-8 py-20">
           <div className="container mx-auto max-w-3xl">
             <Typography as="h2" variant="h2" color="blue-gray" className="mb-8 text-center text-3xl sm:text-4xl">
               Frequently asked questions

@@ -1,115 +1,104 @@
+import type { BookingScenario } from "./demo-booking";
 import type { DemoScenario } from "./demo-chat";
 
 /** Main menu shown after most answers. */
-const barberMenu = [
-  { label: "Book an appointment", next: "book" },
+const flowerMenu = [
   { label: "Prices", next: "prices" },
+  { label: "Delivery", next: "delivery" },
   { label: "Opening hours", next: "hours" },
+  { label: "Wedding flowers", next: "wedding" },
   { label: "Talk to a person", next: "human" },
+];
+
+const afterPerson = [
+  { label: "Back to the chatbot", next: "start" },
   { label: "Want a bot like this?", next: "hire" },
 ];
 
 /**
- * WhatsApp booking demo for a made-up barbershop. Names, prices and hours are
- * example data only.
+ * WhatsApp chatbot demo for a made-up flower shop: quick answers first, then a
+ * team member joins the same chat. Names, prices and hours are example data.
  */
-export const whatsappBookingDemo: DemoScenario = {
-  business: "Demo Barbers",
-  subtitle: "Example business · demo chatbot",
+export const whatsappChatDemo: DemoScenario = {
+  business: "Demo Flowers",
+  subtitle: "Example business · WhatsApp chatbot",
   theme: "whatsapp",
   steps: {
     start: {
       say: [
-        "Hi 👋 Welcome to Demo Barbers. I'm the automatic assistant.",
-        "I can book you in, share prices and opening hours, or pass you to the team. What would you like?",
+        "Hi 👋 Welcome to Demo Flowers. I'm the automatic assistant.",
+        "Ask me about prices, delivery or opening hours. For anything special, I'll bring in Maya from the shop.",
       ],
-      options: barberMenu,
+      options: flowerMenu,
     },
     prices: {
-      say: ["Our prices:\n• Haircut: £20\n• Beard trim: £12\n• Haircut + beard: £28\n(Example prices for this demo.)"],
-      options: barberMenu,
+      say: ["Our bouquets:\n• Small: £25\n• Medium: £40\n• Large: £60\n(Example prices for this demo.)"],
+      options: flowerMenu,
+    },
+    delivery: {
+      say: ["Yes, we deliver. Order before 14:00 for same-day delivery in the city. Delivery is £5. (Example details.)"],
+      options: flowerMenu,
     },
     hours: {
-      say: ["We're open Monday to Saturday, 9:00 to 18:00, and closed on Sunday."],
-      options: barberMenu,
+      say: ["The shop is open Monday to Saturday, 9:00 to 18:00. I reply here at any time."],
+      options: flowerMenu,
+    },
+    wedding: {
+      say: ["Lovely! Maya plans weddings herself. Roughly how many tables need flowers?"],
+      options: [
+        { label: "Up to 10", next: "handover", set: { size: "up to 10 tables" } },
+        { label: "More than 10", next: "handover", set: { size: "more than 10 tables" } },
+        { label: "Not sure yet", next: "handover", set: { size: "number of tables not decided" } },
+      ],
+    },
+    handover: {
+      say: ["Thanks. I'm passing you to Maya now with your answers, so you won't need to repeat anything."],
+      person: {
+        name: "Maya",
+        say: ["Hi, it's Maya from the shop 🌷 I can see it's wedding flowers, {size}. Do you have a colour in mind?"],
+      },
+      options: afterPerson,
+      later: {
+        note: "What the owner receives",
+        say: "New enquiry: wedding flowers, {size}. The bot has stopped and Maya is replying.",
+      },
     },
     human: {
-      say: [
-        "No problem. I've passed this chat to the team and someone will reply here soon.",
-        "In a real setup, the owner gets a notification with the conversation so far.",
-      ],
-      options: [{ label: "Back to menu", next: "start" }],
-    },
-    book: {
-      say: ["Great. Which service would you like?"],
-      options: [
-        { label: "Haircut", next: "day", set: { service: "Haircut" } },
-        { label: "Beard trim", next: "day", set: { service: "Beard trim" } },
-        { label: "Haircut + beard", next: "day", set: { service: "Haircut + beard" } },
-      ],
-    },
-    day: {
-      say: ["Which day suits you?"],
-      options: [
-        { label: "Tomorrow", next: "time", set: { day: "tomorrow" } },
-        { label: "Friday", next: "time", set: { day: "Friday" } },
-        { label: "Saturday", next: "time", set: { day: "Saturday" } },
-      ],
-    },
-    time: {
-      say: ["These times are free {day}:"],
-      options: [
-        { label: "10:00", next: "name", set: { time: "10:00" } },
-        { label: "13:30", next: "name", set: { time: "13:30" } },
-        { label: "16:00", next: "name", set: { time: "16:00" } },
-      ],
-    },
-    name: {
-      say: ["Nearly done. What name should I put the booking under?"],
-      input: { key: "name", placeholder: "Type your first name", next: "confirm" },
-    },
-    confirm: {
-      say: [
-        "✅ Booked: {service}, {day} at {time}, for {name}.",
-        "You'll get a reminder here on WhatsApp before your appointment. Reply CHANGE any time to move it.",
-      ],
-      options: [
-        { label: "Book another", next: "book" },
-        { label: "Back to menu", next: "start" },
-      ],
-      later: {
-        note: "Reminder preview",
-        say: "Hi {name}, a reminder of your {service} {day} at {time} at Demo Barbers. Reply 1 to confirm or 2 to change.",
-      },
+      say: ["No problem. I'm passing this chat to Maya now, with everything you've written so far."],
+      person: { name: "Maya", say: ["Hi, it's Maya from the shop. How can I help?"] },
+      options: afterPerson,
     },
     hire: {
       say: [
-        "This demo was built by Ali Khan. He sets up chatbots like this for real businesses, connected to your own WhatsApp number, calendar and tools.",
+        "This demo was built by Ali Khan. He sets up WhatsApp chatbots like this for real businesses, on your own business number.",
         "Use the Contact button on this page, or message him on WhatsApp, to talk about your business.",
       ],
       options: [{ label: "Back to the demo", next: "start" }],
     },
     offtopic: {
-      say: [
-        "Sorry, I can only help with Demo Barbers: bookings, prices and opening hours. I can't help with other topics.",
-      ],
-      options: barberMenu,
+      say: ["Sorry, I can only help with Demo Flowers: prices, delivery, opening hours and orders."],
+      options: flowerMenu,
     },
     fallback: {
-      say: [
-        "Sorry, I didn't catch that. I can help with bookings, prices and opening hours at Demo Barbers. Pick one of these:",
-      ],
-      options: barberMenu,
+      say: ["I'm not sure about that one, so I won't guess. Pick a topic, or talk to a person:"],
+      options: flowerMenu,
     },
   },
   keywords: [
     { words: ["ali khan", "who built", "who made", "your developer", "a bot like", "chatbot for my", "bot for my", "build me"], next: "hire" },
-    { words: ["book", "appoint", "slot", "available", "cut me"], next: "book" },
-    { words: ["price", "cost", "how much", "£", "fee"], next: "prices" },
+    { words: ["human", "person", "someone", "staff", "maya", "complain", "refund", "wrong"], next: "human" },
+    { words: ["wedding"], next: "wedding" },
+    { words: ["deliver", "same day", "same-day", "send flowers"], next: "delivery" },
+    { words: ["price", "cost", "how much", "£", "bouquet", "fee"], next: "prices" },
     { words: ["open", "hour", "close", "when"], next: "hours" },
-    { words: ["human", "person", "someone", "staff", "call"], next: "human" },
     { words: ["hi", "hello", "hey", "menu", "start"], next: "start" },
   ],
+};
+
+/** Booking and reminder demo for a made-up barbershop. */
+export const bookingReminderDemo: BookingScenario = {
+  business: "Demo Barbers",
+  theme: "booking",
 };
 
 const siteMenu = [
@@ -171,18 +160,21 @@ export const websiteAssistantDemo: DemoScenario = {
       options: [{ label: "Back to menu", next: "start" }],
       later: {
         note: "What the owner receives",
-        say: "New lead from website chat: {name}, interested in {service}.",
+        say: "New website lead: {name}, {service}. Your next step: call or email to agree the quote.",
       },
     },
     human: {
       say: [
-        "Sure. I've flagged this chat for the team; someone will pick it up during working hours.",
+        "Sure. The team replies by phone or email during working hours. Leave your details and someone will contact you.",
       ],
-      options: [{ label: "Back to menu", next: "start" }],
+      options: [
+        { label: "Leave my details", next: "lead" },
+        { label: "Back to menu", next: "start" },
+      ],
     },
     hire: {
       say: [
-        "This demo was built by Ali Khan. He sets up chatbots like this for real businesses, connected to your own WhatsApp number, calendar and tools.",
+        "This demo was built by Ali Khan. He sets up website chatbots like this for real businesses, using your own content and tools.",
         "Use the Contact button on this page, or message him on WhatsApp, to talk about your business.",
       ],
       options: [{ label: "Back to the demo", next: "start" }],
@@ -195,7 +187,7 @@ export const websiteAssistantDemo: DemoScenario = {
     },
     fallback: {
       say: [
-        "I don't have an approved answer for that, so I won't guess. I can pass it to the team, or you can pick a topic:",
+        "I don't have an approved answer for that, so I won't guess. Leave your details and the team will answer you, or pick a topic:",
       ],
       options: siteMenu,
     },
@@ -211,8 +203,9 @@ export const websiteAssistantDemo: DemoScenario = {
 };
 
 const callMenu = [
-  { label: "Book a lesson", next: "book", match: ["book", "lesson", "appointment"] },
+  { label: "I'm running late today", next: "transfer", match: ["running late", "late for", "be late", "i'm late", "urgent", "emergency"] },
   { label: "How much are lessons?", next: "prices", match: ["price", "cost", "how much", "charge"] },
+  { label: "Book a lesson", next: "book", match: ["book", "lesson", "appointment"] },
   { label: "Leave a message", next: "message", match: ["message", "call back", "callback"] },
   { label: "Speak to the instructor", next: "human", match: ["instructor", "speak to", "talk to", "person", "human"] },
 ];
@@ -295,6 +288,17 @@ export const receptionistCallDemo: DemoScenario = {
       ],
       input: { key: "name", placeholder: "Your first name", next: "messageDone" },
     },
+    transfer: {
+      say: [
+        "Thanks for telling me. That's one for the instructor, so I'm putting you through now.",
+        "I'll pass on what you've told me, so you won't have to repeat it. One moment.",
+      ],
+      endLabel: "Put through to the instructor",
+      later: {
+        note: "What the instructor sees",
+        say: "Call from the AI receptionist: a learner with a lesson today is running late.",
+      },
+    },
     messageDone: {
       say: [
         "Thanks, {name}. I've passed your message on, and the instructor will call you back today.",
@@ -340,6 +344,7 @@ export const receptionistCallDemo: DemoScenario = {
     },
   },
   keywords: [
+    { words: ["running late", "late for", "be late", "i'm late", "urgent", "emergency"], next: "transfer" },
     { words: ["ali khan", "who built", "who made", "who set", "receptionist like", "agent like", "build me", "for my business"], next: "hire" },
     { words: ["price", "cost", "how much", "£", "fee"], next: "prices" },
     { words: ["book", "lesson", "appoint", "slot", "available"], next: "book" },

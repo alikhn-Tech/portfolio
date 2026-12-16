@@ -40,9 +40,9 @@ const SKILLS = [
 /** Dedicated service pages, linked from the "What I do" section. */
 const SERVICE_LINKS = [
   { label: "WhatsApp chatbot for small businesses", href: "/services/whatsapp-chatbot" },
-  { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+  { label: "AI chatbot for business websites", href: "/services/ai-chatbot-for-business" },
   { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
-  { label: "Automated appointment reminders", href: "/services/appointment-reminders" },
+  { label: "Appointment booking and reminders", href: "/services/appointment-reminders" },
 ];
 
 /**

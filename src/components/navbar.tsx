@@ -26,9 +26,9 @@ const NAV_MENU = [
 /** Service pages, shown under "Services" in both menus. */
 const SERVICE_MENU = [
   { name: "WhatsApp chatbot", href: "/services/whatsapp-chatbot" },
-  { name: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+  { name: "Website AI chatbot", href: "/services/ai-chatbot-for-business" },
   { name: "AI receptionist (calls)", href: "/services/ai-receptionist" },
-  { name: "Appointment reminders", href: "/services/appointment-reminders" },
+  { name: "Booking and reminders", href: "/services/appointment-reminders" },
 ];
 
 const SECTION_HREFS = NAV_MENU.filter((item) => item.href.startsWith("#"));

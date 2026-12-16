@@ -9,16 +9,16 @@ const page: ServicePageContent = {
   path: "/services/ai-receptionist",
   metaTitle: "AI Receptionist for Small Businesses",
   metaDescription:
-    "An AI receptionist for small businesses: answers phone calls 24/7, books appointments, takes messages and sends you a summary. Try the free voice demo.",
+    "An AI receptionist for small businesses: it answers your phone by voice, books appointments, takes messages and puts urgent calls through. Try the voice demo.",
   name: "AI receptionist",
-  eyebrow: "AI calling agent",
-  h1: "AI receptionist for small businesses",
+  eyebrow: "For phone calls",
+  h1: "AI receptionist that answers your phone calls",
   intro:
-    "Every missed call can be a missed customer. I build AI receptionists that answer your phone in a natural voice, book appointments, answer common questions and take messages, then send you a summary of each call, so you can stay focused on your work.",
+    "Every missed call can be a missed customer. An AI receptionist is a voice on your phone line, not a chat window: it picks up, talks with the caller, books or takes a message, and puts urgent calls through to you. I build AI receptionists for small businesses that can't always get to the phone.",
   ctaLabel: "Get an AI receptionist",
   highlights: [
     "Answers calls 24/7, even when you're busy",
-    "Books appointments and takes messages",
+    "Puts urgent calls through to you",
     "Sends you a summary after every call",
   ],
   sections: [
@@ -30,7 +30,7 @@ const page: ServicePageContent = {
         "Answer common questions about your prices, services, location and opening hours.",
         "Book, move or cancel appointments in your calendar during the call.",
         "Take a message when you're busy, and send you the caller's name, number and reason for calling.",
-        "Send the caller a text confirmation or reminder after the call.",
+        "Text the caller a confirmation after the call.",
         "Transfer urgent calls to you, following rules you choose.",
       ],
     },
@@ -38,7 +38,7 @@ const page: ServicePageContent = {
       heading: "Who it's for",
       paragraphs: [
         "An AI receptionist suits any business where the phone rings while you're busy with a customer: driving instructors on a lesson, barbers and salons mid-cut, clinics and dentists at the front desk, trades such as plumbers and electricians on a job, and restaurants and takeaways during the rush.",
-        "It is not a replacement for your team. It handles the routine calls, so the calls that need a person reach you with all the details ready.",
+        "If your customers write more than they call, a WhatsApp or website chatbot will help you more than a phone agent.",
       ],
     },
     {
@@ -55,7 +55,7 @@ const page: ServicePageContent = {
       ],
     },
     {
-      heading: "How a project works",
+      heading: "How an AI receptionist project works",
       layout: "steps",
       items: [
         "Understand: we go through the calls you get most and what should happen on each one.",
@@ -65,6 +65,29 @@ const page: ServicePageContent = {
       ],
     },
   ],
+  handoff: {
+    heading: "When the call goes to a person",
+    intro:
+      "The AI receptionist takes the routine calls. You choose which calls should always reach you.",
+    auto: {
+      title: "The AI receptionist handles",
+      items: [
+        "Calls while you're with a customer, driving or closed",
+        "Prices, opening hours and simple bookings",
+        "Messages, with the caller's name, number and reason",
+      ],
+    },
+    person: {
+      title: "You handle",
+      items: [
+        "Urgent calls, such as someone running late or a burst pipe",
+        "Upset callers and sensitive conversations",
+        "Anyone who asks to speak to a person",
+      ],
+    },
+    switchText:
+      "the AI tells the caller it's putting them through and transfers the call to your phone. It can tell you who is calling and why before you speak. If you can't answer, it takes a message and sends it to you, so the caller isn't left waiting.",
+  },
   faqs: [
     {
       question: "What is an AI receptionist?",
@@ -75,6 +98,11 @@ const page: ServicePageContent = {
       question: "What is the difference between an AI receptionist and an AI calling agent?",
       answer:
         "An AI receptionist answers incoming calls. An AI calling agent can also make outgoing calls, for example to confirm appointments or follow up with new enquiries. Both can be built on the same setup.",
+    },
+    {
+      question: "What is the difference between an AI receptionist and a chatbot?",
+      answer:
+        "An AI receptionist speaks on the phone, and a chatbot writes in a chat window on WhatsApp or your website. Choose the receptionist if customers call you, and a chatbot if they message you.",
     },
     {
       question: "Can an AI receptionist book appointments?",
@@ -102,14 +130,15 @@ const page: ServicePageContent = {
     text: "Demo with an example driving school: no real call or booking is made. Your speech is turned into text by your browser's own speech service (in Chrome, that is Google); this website stores nothing.",
     scenario: receptionistCallDemo,
     video: {
-      src: "demos/ai-receptionist-demo.mp4",
-      poster: "demos/ai-receptionist-demo.jpg",
-      caption: "Demo video with sound: a caller books a driving lesson with the AI receptionist (example business).",
+      src: "demos/ai-receptionist-transfer.mp4",
+      poster: "demos/ai-receptionist-transfer.jpg",
+      caption: "Demo video with sound: the AI answers a phone call, then puts the caller through to the instructor (example business).",
     },
   },
   related: [
     { label: "WhatsApp chatbot for small businesses", href: "/services/whatsapp-chatbot" },
-    { label: "AI chatbot for business", href: "/services/ai-chatbot-for-business" },
+    { label: "Appointment booking and reminders", href: "/services/appointment-reminders" },
+    { label: "AI chatbot for business websites", href: "/services/ai-chatbot-for-business" },
     {
       label: "Lead follow-up automation for US home service businesses (blog)",
       href: "/blog/lead-follow-up-automation-home-services-n8n",

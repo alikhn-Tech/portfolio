@@ -418,6 +418,7 @@ export function DemoCall({ scenario }: { scenario: DemoScenario }) {
 
   const live = status === "live";
   const step = scenario.steps[stepId];
+  const endLabel = step?.endLabel ?? "Call ended";
   const hint = step?.input
     ? "Say your first name"
     : step?.options
@@ -429,7 +430,7 @@ export function DemoCall({ scenario }: { scenario: DemoScenario }) {
 
   let statusText: string = scenario.subtitle;
   if (status === "ringing") statusText = "Calling…";
-  if (status === "ended") statusText = "Call ended";
+  if (status === "ended") statusText = endLabel;
   if (live) {
     const what =
       phase === "speaking"
@@ -513,7 +514,7 @@ export function DemoCall({ scenario }: { scenario: DemoScenario }) {
           </div>
         ) : null}
         {status === "ended" ? (
-          <p className="mt-2 self-center text-xs text-gray-500">Call ended · {formatTime(seconds)}</p>
+          <p className="mt-2 self-center text-xs text-gray-400">{endLabel} · {formatTime(seconds)}</p>
         ) : null}
       </div>
 

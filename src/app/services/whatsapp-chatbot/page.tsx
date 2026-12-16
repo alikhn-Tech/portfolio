@@ -3,116 +3,144 @@ import {
   serviceMetadata,
   type ServicePageContent,
 } from "@/components/service-page";
-import { whatsappBookingDemo } from "@/components/demo-scenarios";
+import { whatsappChatDemo } from "@/components/demo-scenarios";
 
 const page: ServicePageContent = {
   path: "/services/whatsapp-chatbot",
   metaTitle: "WhatsApp Chatbot for Small Businesses",
   metaDescription:
-    "A WhatsApp chatbot for small businesses: automatic replies, appointment booking and reminders, and lead capture, built on the official WhatsApp Business API.",
+    "A WhatsApp chatbot for small businesses: it answers customer questions in WhatsApp, collects enquiries and passes the chat to you when a person is needed.",
   name: "WhatsApp chatbot",
-  eyebrow: "Service",
-  h1: "WhatsApp chatbot for small businesses",
+  eyebrow: "For WhatsApp messages",
+  h1: "WhatsApp chatbot that answers customer messages for you",
+  ctaLabel: "Get a WhatsApp chatbot",
   intro:
-    "Many small businesses get the same questions on WhatsApp every day: prices, opening hours, availability, and booking requests. I build WhatsApp chatbots that answer those messages automatically, book and remind customers about appointments, and pass the conversation to you when a person is needed.",
-  highlights: ["Answers customers 24/7", "Books and reminds automatically", "Hands over to you when needed"],
+    "A WhatsApp chatbot replies to the messages customers already send to your business number: prices, delivery, opening hours, \"do you have this?\". I build WhatsApp chatbots for small businesses that answer the repeated questions straight away, then bring you into the same chat when a customer needs a person.",
+  highlights: [
+    "Replies inside WhatsApp, day or night",
+    "Collects the details of each enquiry",
+    "You take over in the same chat",
+  ],
   sections: [
     {
-      heading: "What a WhatsApp chatbot can do for your business",
+      heading: "What a WhatsApp chatbot does",
       layout: "cards",
       items: [
-        "Reply instantly to common questions such as prices, services, location and opening hours, at any time of day.",
-        "Take booking requests and collect the details you need, such as name, service and preferred time.",
-        "Send automated appointment reminders and confirmations so fewer customers forget or miss a booking.",
-        "Capture new enquiries as leads and send them to you, a spreadsheet or your CRM.",
-        "Hand the chat to a real person when a question needs you.",
+        "Answers common questions about prices, products, delivery, location and opening hours.",
+        "Understands normal messages, so customers can type the way they usually do.",
+        "Asks a few questions about a new enquiry, so you have the details before you reply.",
+        "Sends each enquiry to your phone, a Google Sheet or your CRM.",
+        "Says so when it doesn't know an answer, instead of guessing.",
+        "Brings you into the chat for orders, complaints and special requests.",
       ],
     },
     {
       heading: "Who it's for",
       paragraphs: [
-        "A WhatsApp chatbot suits almost any small business that gets messages from customers every day:",
+        "A WhatsApp chatbot fits businesses whose customers already message them on WhatsApp and wait too long for a reply:",
       ],
       items: [
-        "Barbers and hair salons: bookings, prices and reminders, without stopping mid-cut.",
-        "Doctors, dentists and clinics: appointment requests, opening hours and reminders that reduce no-shows.",
-        "Fast food, takeaways and food courts: menus, opening times, order questions and collection times.",
-        "Driving instructors, tutors and other appointment-based services.",
-        "Shops and local services that answer the same questions again and again.",
-      ],
-    },
-    {
-      heading: "Appointment booking and reminders on WhatsApp",
-      paragraphs: [
-        "For appointment-based businesses such as salons, barbers, driving instructors, clinics and tutors, booking is often where most of the back-and-forth happens. A WhatsApp booking flow can ask the right questions, check the options you offer and confirm the request in one conversation.",
-        "Automated reminders can then go out before each appointment. Reminders are sent as approved WhatsApp message templates, which is how WhatsApp allows businesses to message customers outside an open conversation.",
+        "Florists, bakeries and shops: prices, stock, delivery and custom orders.",
+        "Takeaways and restaurants: menus, opening times and collection questions.",
+        "Local services: areas covered, rough prices and photos of the job.",
+        "Online sellers who answer the same product questions every day.",
       ],
     },
     {
       heading: "How I build it",
-      paragraphs: [
-        "I work with AI automation day to day, including WhatsApp assistants, AI calling agents and n8n workflows, alongside the websites and Google Ads work shown on my portfolio.",
-      ],
       items: [
-        "The official WhatsApp Business Platform (Cloud API) from Meta, so the bot runs on a verified business number.",
-        "n8n workflows to connect WhatsApp to your calendar, booking system, Google Sheets or CRM.",
-        "AI models such as OpenAI or Claude to understand free-text questions and reply in a natural way, using only the information you approve.",
-        "Clear rules for when the bot should stop and pass the chat to you.",
+        "The official WhatsApp Business Platform (Cloud API) from Meta, on your own business number.",
+        "AI models such as OpenAI or Claude to understand free-text questions, using only the information you approve.",
+        "n8n workflows to send enquiries to your phone, Google Sheets or CRM.",
+        "Written rules for when the bot must stop and call a person.",
       ],
     },
     {
-      heading: "How a project works",
+      heading: "Mainly need bookings and reminders?",
+      paragraphs: [
+        "This page is about answering messages. If your problem is taking appointments and customers not turning up, look at the booking and reminders service instead. It works from your calendar and messages customers first, before each visit. The two can share one WhatsApp number.",
+      ],
+    },
+    {
+      heading: "How a WhatsApp chatbot project works",
       layout: "steps",
       items: [
-        "Understand: we go through the questions you get most and the tasks you want to automate.",
-        "Plan: I map the conversation flow and the tools it needs to connect to.",
-        "Build: I set up the WhatsApp number, the workflow and the replies.",
-        "Review: we test it together with real example messages and adjust it before it goes live.",
+        "Collect: you show me the WhatsApp questions you get most often.",
+        "Write: we agree the answers, and which questions must always go to you.",
+        "Connect: I set up your business number, the chatbot and the alerts to your phone.",
+        "Test: we send it real example messages, fix weak answers, then switch it on.",
       ],
     },
   ],
+  handoff: {
+    heading: "When you step into the WhatsApp chat",
+    intro:
+      "The chatbot handles the repeated questions. Anything that needs judgement comes to you or your team.",
+    auto: {
+      title: "The chatbot handles",
+      items: [
+        "Prices, delivery areas and opening hours",
+        "Messages that arrive at night or while you're busy",
+        "First questions about a new enquiry",
+      ],
+    },
+    person: {
+      title: "You handle",
+      items: [
+        "Complaints, refunds and upset customers",
+        "Custom orders and special prices",
+        "Any customer who asks for a person",
+      ],
+    },
+    switchText:
+      "you get an alert with the conversation so far, the chatbot goes quiet, and you reply from the same WhatsApp number. The customer stays in one chat and doesn't repeat anything. When you're finished, the chatbot can take over again.",
+  },
   faqs: [
     {
       question: "What is a WhatsApp chatbot?",
       answer:
-        "A WhatsApp chatbot is software connected to your business WhatsApp number that replies to customer messages automatically. It can answer common questions, collect booking details, send reminders and hand the chat to a person when needed.",
+        "A WhatsApp chatbot is software connected to your business WhatsApp number that replies to customer messages automatically. It answers common questions, collects the details of new enquiries and passes the chat to a person when needed.",
     },
     {
-      question: "Can a WhatsApp chatbot book appointments and send reminders?",
+      question: "What is the difference between a WhatsApp chatbot and appointment reminders?",
       answer:
-        "Yes. The chatbot can collect booking details in the chat, connect to a calendar or booking system through an automation tool such as n8n, and send reminder messages before the appointment using approved WhatsApp message templates.",
+        "With a WhatsApp chatbot, the customer writes first and the bot answers. With appointment reminders, your business writes first: the system reads your calendar and messages the customer before the visit. You can have one or both on the same number.",
+    },
+    {
+      question: "Can I take over the chat from the bot?",
+      answer:
+        "Yes. You get an alert with the conversation so far and reply yourself, and the bot stays quiet while you do. Customers can also ask for a person at any time.",
     },
     {
       question: "Do I need the WhatsApp Business API?",
       answer:
-        "For a proper chatbot, yes. The normal WhatsApp Business app only offers simple greeting and away messages. A chatbot that answers questions, books appointments and connects to other tools runs on Meta's WhatsApp Business Platform, also called the Cloud API.",
+        "For a chatbot like this, yes. The normal WhatsApp Business app offers simple tools such as greeting and away messages. A chatbot that understands questions and connects to your other tools runs on Meta's WhatsApp Business Platform, also called the Cloud API.",
     },
     {
       question: "Does WhatsApp charge for business messages?",
       answer:
-        "Meta can charge for some business messages, depending on the message type and the customer's country. Replies inside a conversation the customer started are generally handled differently from messages the business starts, such as reminders. I check the current Meta pricing for your case before we start.",
+        "Meta charges for messages sent through its Business Platform, depending on the message type and the customer's country. In 2026 Meta also announced charges for replies to customers, not only for messages the business starts. I check the current Meta prices for your case before we start.",
     },
     {
       question: "Will customers know they are talking to a bot?",
       answer:
-        "They should. I set the chatbot up to be clear about what it is and to offer a way to reach a real person, which also keeps trust with your customers.",
+        "They should. I set the chatbot up to say what it is and to offer a real person, which keeps trust with your customers.",
     },
   ],
   demo: {
-    heading: "Live demo: an example barbershop",
-    text: "Tap a button or type a question. Try booking a haircut to see the reminder a customer would get.",
-    scenario: whatsappBookingDemo,
+    heading: "Live demo: message an example flower shop",
+    text: "Ask about prices or delivery, then tap Wedding flowers to see a person take over the chat.",
+    scenario: whatsappChatDemo,
     video: {
-      src: "demos/whatsapp-chatbot-demo.mp4",
-      poster: "demos/whatsapp-chatbot-demo.jpg",
-      caption: "Demo video: booking an appointment and the reminder message (example business).",
+      src: "demos/whatsapp-chatbot-handover.mp4",
+      poster: "demos/whatsapp-chatbot-handover.jpg",
+      caption: "Demo video with sound: the chatbot answers a question, then Maya from the shop takes over (example business).",
     },
   },
   related: [
-    {
-      label: "AI chatbot for business",
-      href: "/services/ai-chatbot-for-business",
-    },
+    { label: "Appointment booking and reminders", href: "/services/appointment-reminders" },
+    { label: "AI chatbot for business websites", href: "/services/ai-chatbot-for-business" },
+    { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     {
       label: "WhatsApp automation for small businesses with n8n and AI (blog)",
       href: "/blog/whatsapp-automation-small-business-n8n-ai",
@@ -122,7 +150,6 @@ const page: ServicePageContent = {
       href: "/blog/lead-follow-up-automation-home-services-n8n",
     },
     { label: "n8n vs Zapier for UK small businesses (blog)", href: "/blog/n8n-vs-zapier-uk-small-business" },
-    { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     { label: "Selected projects", href: "/#projects" },
   ],
 };

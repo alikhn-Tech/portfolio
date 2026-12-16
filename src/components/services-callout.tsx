@@ -4,22 +4,22 @@ export const SERVICE_PAGES = [
   {
     title: "WhatsApp chatbot for small businesses",
     href: "/services/whatsapp-chatbot",
-    text: "Automatic replies, appointment booking and reminders on WhatsApp.",
+    text: "Answers customer questions in WhatsApp, then passes the chat to you.",
   },
   {
-    title: "AI chatbot for business",
+    title: "AI chatbot for business websites",
     href: "/services/ai-chatbot-for-business",
-    text: "A website or WhatsApp assistant that answers from your own information and captures leads.",
+    text: "A chat window on your website that answers from your own content and captures leads.",
   },
   {
     title: "AI receptionist for phone calls",
     href: "/services/ai-receptionist",
-    text: "Answers your phone 24/7, books appointments and takes messages.",
+    text: "Answers your phone out loud, takes messages and puts urgent calls through.",
   },
   {
-    title: "Automated appointment reminders",
+    title: "Appointment booking and reminders",
     href: "/services/appointment-reminders",
-    text: "WhatsApp, SMS or email reminders from your own calendar, so fewer customers miss a booking.",
+    text: "Takes the booking, then reminds the customer automatically before the visit.",
   },
 ] as const;
 

@@ -22,6 +22,10 @@ export type Step = {
   input?: { key: string; placeholder: string; next: string };
   /** A follow-up message shown after a pause (e.g. a reminder preview). */
   later?: { say: string; note: string };
+  /** A team member joins after the bot and replies (human handoff). */
+  person?: { name: string; say: string[] };
+  /** Voice demo: status shown when this step ends the call. */
+  endLabel?: string;
 };
 
 export type DemoScenario = {
@@ -33,7 +37,7 @@ export type DemoScenario = {
   keywords: Array<{ words: string[]; next: string }>;
 };
 
-type Message = { from: "bot" | "user"; text: string; note?: string };
+type Message = { from: "bot" | "user" | "person" | "system"; text: string; note?: string };
 
 const START = "start";
 const OFF_TOPIC_STEP = "offtopic";
@@ -95,14 +99,25 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
       setStepId(id in scenario.steps ? id : FALLBACK);
       const delay = reduced ? 0 : 700;
       setTyping(true);
-      step.say.forEach((line, index) => {
+      const { person } = step;
+      const queue: Message[] = step.say.map((line) => ({ from: "bot", text: line }));
+      if (person) {
+        queue.push({ from: "system", text: `${person.name} joined the chat` });
+        person.say.forEach((line) =>
+          queue.push({ from: "person", text: line, note: `${person.name} · real person` }),
+        );
+      }
+      let at = 0;
+      queue.forEach((message, index) => {
+        // A person takes longer to reply than the bot.
+        at += message.from === "bot" ? delay : delay * 2.5;
         timers.current.push(
           window.setTimeout(() => {
-            setMessages((list) => [...list, { from: "bot", text: fill(line, nextData) }]);
-            if (index === step.say.length - 1) {
+            setMessages((list) => [...list, { ...message, text: fill(message.text, nextData) }]);
+            if (index === queue.length - 1) {
               setTyping(false);
             }
-          }, delay * (index + 1)),
+          }, at),
         );
       });
       if (step.later) {
@@ -114,7 +129,7 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
                 ...list,
                 { from: "bot", text: fill(later.say, nextData), note: later.note },
               ]),
-            delay * (step.say.length + 1) + (reduced ? 0 : 1800),
+            at + delay + (reduced ? 0 : 1800),
           ),
         );
       }
@@ -189,11 +204,11 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
     goTo(match ? match.next : FALLBACK, data);
   };
 
-  return (
-    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
+  const chat = (
+    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white text-gray-900 shadow-lg">
       <div
         className={`flex items-center justify-between gap-3 px-4 py-3 text-white ${
-          isWhatsApp ? "bg-[#075E54]" : "bg-gray-900"
+          isWhatsApp ? "bg-[#075E54]" : "bg-sky-800"
         }`}
       >
         <div className="flex items-center gap-3">
@@ -226,8 +241,8 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
         role="log"
         aria-live="polite"
         aria-label="Demo chat conversation"
-        className={`flex h-[380px] flex-col gap-2 overflow-y-auto px-3 py-4 ${
-          isWhatsApp ? "bg-[#ECE5DD]" : "bg-gray-50"
+        className={`flex flex-col gap-2 overflow-y-auto px-3 py-4 ${
+          isWhatsApp ? "h-[380px] bg-[#ECE5DD]" : "h-[300px] bg-gray-50"
         }`}
       >
         {messages.map((message, index) => (
@@ -235,12 +250,18 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
             key={index}
             className={`max-w-[85%] whitespace-pre-line rounded-lg px-3 py-2 text-sm shadow-sm ${
               message.from === "user"
-                ? `self-end ${isWhatsApp ? "bg-[#DCF8C6]" : "bg-gray-900 text-white"}`
-                : "self-start bg-white text-gray-900"
+                ? `self-end ${isWhatsApp ? "bg-[#DCF8C6]" : "bg-sky-800 text-white"}`
+                : message.from === "person"
+                  ? "self-start bg-amber-100 ring-1 ring-amber-300"
+                  : message.from === "system"
+                    ? "self-center bg-white/80 text-gray-700"
+                    : message.note
+                      ? "self-center border border-dashed border-gray-500 bg-white"
+                      : "self-start bg-white"
             }`}
           >
             {message.note ? (
-              <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+              <span className="mb-1 block text-[11px] font-semibold text-gray-700">
                 {message.note}
               </span>
             ) : null}
@@ -265,7 +286,7 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-900 ${
                 isWhatsApp
                   ? "border-[#075E54] text-[#075E54] hover:bg-[#075E54] hover:text-white"
-                  : "border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white"
+                  : "border-sky-800 text-sky-900 hover:bg-sky-800 hover:text-white"
               }`}
             >
               {option.label}
@@ -290,7 +311,7 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
         <button
           type="submit"
           className={`rounded-full px-4 py-2 text-sm font-medium text-white ${
-            isWhatsApp ? "bg-[#075E54]" : "bg-gray-900"
+            isWhatsApp ? "bg-[#075E54]" : "bg-sky-800"
           }`}
         >
           Send
@@ -300,6 +321,38 @@ export function DemoChat({ scenario }: { scenario: DemoScenario }) {
         Demo only: a scripted example business. No real booking is made and
         nothing you type is sent or stored.
       </p>
+    </div>
+  );
+
+  if (isWhatsApp) {
+    return chat;
+  }
+
+  // Website assistant: the chat window opens on top of an example web page.
+  return (
+    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-gray-300 bg-sky-50 text-gray-900 shadow-lg">
+      <div aria-hidden="true">
+        <div className="flex items-center gap-1.5 bg-gray-200 px-3 py-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
+          <span className="ml-2 flex-1 rounded-full bg-white px-3 py-1 text-[11px] text-gray-600">
+            Example company website
+          </span>
+        </div>
+        <div className="flex items-center justify-between px-4 pt-3 text-xs">
+          <span className="font-bold text-sky-900">{scenario.business}</span>
+          <span className="flex gap-3 text-gray-600">
+            <span>Home</span>
+            <span>Services</span>
+            <span>Contact</span>
+          </span>
+        </div>
+        <p className="px-4 py-3 text-xl font-semibold text-sky-950">
+          A clean home, without the work.
+        </p>
+      </div>
+      <div className="pb-3 pl-8 pr-3 sm:pl-12">{chat}</div>
     </div>
   );
 }
