@@ -7,6 +7,7 @@ import { PostBody } from "@/components/post-body";
 import { Typography } from "@/components/ui";
 import { formatPostDate, getPost, getPostSlugs, getPosts } from "@/lib/blog";
 import { ServicesCallout } from "@/components/services-callout";
+import { extractFaqs, metaDescription } from "@/lib/post-seo";
 import { imageUrlFor } from "@/lib/sanity";
 import {
   absoluteUrl,
@@ -52,7 +53,7 @@ export async function generateMetadata({
     };
   }
 
-  const description = postDescription(post);
+  const description = metaDescription(postDescription(post));
   const url = absoluteUrl(`/blog/${post.slug}`);
   const cover = imageUrlFor(post.coverImage, { width: 1200, height: 630 });
   const image = cover
@@ -127,6 +128,20 @@ export default async function PostPage({ params }: PageProps) {
     { name: "Blog", path: "/blog" },
     { name: post.title, path: `/blog/${post.slug}` },
   ]);
+
+  const faqs = extractFaqs(post.body);
+  const faqSchema = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      }
+    : null;
 
   return (
     <>
@@ -221,6 +236,12 @@ export default async function PostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
       />
+      {faqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
+        />
+      ) : null}
     </>
   );
 }
