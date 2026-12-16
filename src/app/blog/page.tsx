@@ -17,9 +17,11 @@ import {
 import { SITE } from "@/lib/site";
 import { ServicesCallout } from "@/components/services-callout";
 
+const BLOG_DESCRIPTION = `Practical guides on websites, AI automation, WhatsApp chatbots and Google Ads for small businesses in the UK, US and Canada, by ${SITE.name}.`;
+
 export const metadata: Metadata = {
   title: "Blog: Web Development and AI Automation",
-  description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
+  description: BLOG_DESCRIPTION,
   alternates: { canonical: absoluteUrl("/blog") },
   robots: INDEXABLE_ROBOTS,
   openGraph: {
@@ -27,13 +29,13 @@ export const metadata: Metadata = {
     url: absoluteUrl("/blog"),
     siteName: SITE.name,
     title: `Blog | ${SITE.name}`,
-    description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
+    description: BLOG_DESCRIPTION,
     images: [{ ...DEFAULT_OG_IMAGE }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Blog | ${SITE.name}`,
-    description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
+    description: BLOG_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -57,7 +59,7 @@ export default async function BlogIndexPage() {
     "@id": `${absoluteUrl("/blog")}#blog`,
     url: absoluteUrl("/blog"),
     name: `Blog | ${SITE.name}`,
-    description: `Notes on web development, AI automation and digital marketing from ${SITE.name}.`,
+    description: BLOG_DESCRIPTION,
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     author: authorRef,
