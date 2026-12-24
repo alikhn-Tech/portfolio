@@ -3,7 +3,7 @@ import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
 
 /** Answers use only facts already stated on the site (process, payment terms,
  *  time zones, ownership). Do not add prices, results or reviews here. */
-const FAQS = [
+export const FAQS = [
   {
     question: "Do you work with small businesses in the UK, US and Canada?",
     answer:

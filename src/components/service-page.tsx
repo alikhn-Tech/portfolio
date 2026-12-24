@@ -13,6 +13,7 @@ import {
   WEBSITE_ID,
 } from "@/lib/seo";
 import { asset, BASE_PATH, SITE } from "@/lib/site";
+import { FAQS as SHARED_FAQS } from "@/app/faq";
 import { DemoChat, type DemoScenario } from "./demo-chat";
 import { DemoCall } from "./demo-call";
 import { DemoBooking, type BookingScenario } from "./demo-booking";
@@ -172,16 +173,36 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     isPartOf: { "@id": WEBSITE_ID },
   };
 
+  // Pricing, time zone and ownership answers are the same on every service page.
+  const faqs = [...page.faqs, ...SHARED_FAQS.slice(2, 5)];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${url}#faq`,
-    mainEntity: page.faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
+
+  const video = page.demo?.video;
+  const videoSchema = video
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "@id": `${url}#demo-video`,
+        name: `${page.metaTitle} - demo video`,
+        description: video.caption,
+        thumbnailUrl: absoluteUrl(`/${video.poster}`),
+        contentUrl: absoluteUrl(`/${video.src}`),
+        uploadDate: "2026-12-16",
+        isFamilyFriendly: true,
+        inLanguage: "en",
+        publisher: { "@id": PERSON_ID },
+      }
+    : null;
 
   const cards = page.sections.filter((section) => section.layout === "cards");
   const steps = page.sections.find((section) => section.layout === "steps");
@@ -430,7 +451,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
               Frequently asked questions
             </Typography>
             <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
-              {page.faqs.map((faq) => (
+              {faqs.map((faq) => (
                 <details key={faq.question} className="group px-6 py-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base">{faq.question}</h3>
@@ -451,11 +472,12 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         {/* Closing call to action. */}
         <section className="px-4 pb-10 sm:px-8">
           <div className="container mx-auto rounded-3xl bg-gray-950 px-6 py-14 text-center text-white sm:px-10">
-            <h2 className="mb-4 text-3xl font-semibold">Talk about your project</h2>
+            <h2 className="mb-4 text-3xl font-semibold">Book a free 20-minute audit</h2>
             <p className="mx-auto mb-8 max-w-xl text-gray-300">
               Tell me what your business does and which questions or tasks take
-              up your time. I will reply with an honest view of what can be
-              automated and what it would involve.
+              up your time. We will book a free 20-minute call, and I will give
+              you an honest view of what can be automated and what it would
+              involve. No obligation.
             </p>
             <div className="flex justify-center">
               <a
@@ -466,7 +488,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                   className: "w-full max-w-xs py-5 text-base sm:w-auto sm:px-16",
                 })}
               >
-                Contact me
+                Book the free audit
               </a>
             </div>
             <nav aria-label="Related pages" className="mt-10 border-t border-white/10 pt-6">
@@ -496,6 +518,12 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
+      {videoSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(videoSchema) }}
+        />
+      ) : null}
     </>
   );
 }
