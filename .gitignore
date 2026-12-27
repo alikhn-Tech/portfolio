@@ -38,3 +38,7 @@ yarn-error.log*
 /shots/
 /.browser-profile/
 /.npm-cache/
+
+# security: local undo copies and private profile backups (this repository is public)
+*.bak-*
+linkedin-agent/*backup*
