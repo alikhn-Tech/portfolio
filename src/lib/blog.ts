@@ -47,6 +47,7 @@ export async function getPosts(): Promise<PostSummary[]> {
         && !(_id in path("drafts.**"))
         && defined(slug.current)
         && defined(publishedAt)
+        && publishedAt <= now()
       ] | order(publishedAt desc) { ${POST_FIELDS} }`,
     );
 
@@ -67,7 +68,8 @@ export async function getPost(slug: string): Promise<PostDetail | null> {
 
   try {
     const post = await sanityClient.fetch<PostDetail | null>(
-      `*[_type == "post" && slug.current == $slug][0] { ${POST_FIELDS}, body }`,
+      // Posts with a future publishedAt are scheduled: hidden until that time.
+      `*[_type == "post" && slug.current == $slug && publishedAt <= now()][0] { ${POST_FIELDS}, body }`,
       { slug },
     );
     return post ? { ...post, title: cleanTitle(post.title) } : null;
