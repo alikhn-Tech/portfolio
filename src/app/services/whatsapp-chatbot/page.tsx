@@ -142,6 +142,14 @@ const page: ServicePageContent = {
     { label: "AI chatbot for business websites", href: "/services/ai-chatbot-for-business" },
     { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     {
+      label: "WhatsApp Business automated messages: a simple guide (blog)",
+      href: "/blog/whatsapp-automated-messages-small-business",
+    },
+    {
+      label: "WhatsApp automation for UK salons and barbers (blog)",
+      href: "/blog/whatsapp-automation-uk-salons-barbers",
+    },
+    {
       label: "WhatsApp automation for small businesses with n8n and AI (blog)",
       href: "/blog/whatsapp-automation-small-business-n8n-ai",
     },

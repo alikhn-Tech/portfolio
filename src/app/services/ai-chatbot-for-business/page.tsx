@@ -142,6 +142,11 @@ const page: ServicePageContent = {
     { label: "Appointment booking and reminders", href: "/services/appointment-reminders" },
     { label: "AI receptionist for phone calls", href: "/services/ai-receptionist" },
     {
+      label: "AI chatbot for small business websites in the US: setup guide (blog)",
+      href: "/blog/ai-chatbot-small-business-website-us",
+    },
+    { label: "AI chatbot UK GDPR checklist (blog)", href: "/blog/ai-chatbot-uk-gdpr-checklist" },
+    {
       label: "Bilingual English-French AI chatbot for Canadian businesses (blog)",
       href: "/blog/bilingual-ai-chatbot-canada-english-french",
     },

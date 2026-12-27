@@ -95,9 +95,22 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
+  // Link to the posts on the closest topic (shared title words), newest first
+  // on a tie, so Google sees each topic as one connected group of pages.
+  const STOP = new Set(["for", "the", "and", "with", "your", "a", "to", "in", "of", "how", "what", "small", "business", "businesses", "uk", "us", "usa", "canada", "canadian", "guide", "2026"]);
+  const words = (title: string) =>
+    new Set(title.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => !STOP.has(word)) ?? []);
+  const own = words(post.title);
   const morePosts = (await getPosts())
     .filter((other) => other.slug && other.slug !== post.slug)
-    .slice(0, 3);
+    .map((other, index) => ({
+      other,
+      index,
+      score: [...words(other.title)].filter((word) => own.has(word)).length,
+    }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, 3)
+    .map(({ other }) => other);
 
   const cover = imageUrlFor(post.coverImage, { width: 1600, height: 900 });
   const url = absoluteUrl(`/blog/${post.slug}`);
