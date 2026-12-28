@@ -112,6 +112,17 @@ export default async function PostPage({ params }: PageProps) {
     .slice(0, 3)
     .map(({ other }) => other);
 
+  // One main page per topic (picked from Search Console queries). Every other
+  // post on that topic links to it, using the words people search for.
+  const MAIN_GUIDES = [
+    { word: "whatsapp", slug: "whatsapp-automated-messages-small-business", label: "WhatsApp Business automated messages: the full guide" },
+    { word: "chatbot", slug: "ai-chatbot-uk-gdpr-checklist", label: "GDPR chatbot checklist: privacy compliance for chatbots" },
+    { word: "integration", slug: "api-integration-small-business-canada", label: "API integration for accounting and bookkeeping" },
+  ];
+  const mainGuides = MAIN_GUIDES.filter(
+    (guide) => own.has(guide.word) && guide.slug !== post.slug,
+  );
+
   const cover = imageUrlFor(post.coverImage, { width: 1600, height: 900 });
   const url = absoluteUrl(`/blog/${post.slug}`);
   const description = postDescription(post);
@@ -211,6 +222,17 @@ export default async function PostPage({ params }: PageProps) {
             <ServicesCallout className="mt-16" />
 
             <nav aria-label="More posts" className="mt-12 border-t border-gray-200 pt-8">
+              {mainGuides.map((guide) => (
+                <p key={guide.slug} className="mb-4 text-gray-600">
+                  Main guide on this topic:{" "}
+                  <Link
+                    href={`/blog/${guide.slug}`}
+                    className="font-medium text-gray-900 underline underline-offset-4"
+                  >
+                    {guide.label}
+                  </Link>
+                </p>
+              ))}
               {morePosts.length > 0 ? (
                 <>
                   <Typography as="h2" variant="h5" color="blue-gray" className="mb-4">
