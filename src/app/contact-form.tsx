@@ -52,7 +52,7 @@ export function ContactForm() {
           Tell me about your business and what you want to fix: your
           website, a manual task to automate, or your Google Ads. Send a
           message on WhatsApp and I&apos;ll reply to set up a short call at a
-          time that suits you in the UK, US or Canada.
+          time that suits you in the UK, US, Canada or Australia.
         </Typography>
 
         <Typography className="mt-4 text-sm font-normal !text-gray-500">

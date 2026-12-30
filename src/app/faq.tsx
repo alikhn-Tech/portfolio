@@ -5,9 +5,9 @@ import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
  *  time zones, ownership). Do not add prices, results or reviews here. */
 export const FAQS = [
   {
-    question: "Do you work with small businesses in the UK, US and Canada?",
+    question: "Do you work with small businesses in the UK, US, Canada and Australia?",
     answer:
-      "Yes. I build websites, set up AI and n8n automations, and manage Google Ads for small and mid-sized businesses in the UK, US and Canada. You deal with one person for all three, so nothing gets lost between different suppliers.",
+      "Yes. I build websites, set up AI and n8n automations, and manage Google Ads for small and mid-sized businesses in the UK, US, Canada and Australia. You deal with one person for all three, so nothing gets lost between different suppliers.",
   },
   {
     question: "How does the free 20-minute audit work?",
@@ -22,7 +22,7 @@ export const FAQS = [
   {
     question: "How do we work across time zones?",
     answer:
-      "For UK clients, my working day overlaps with yours (UK 9 to 5 is 2 to 10 PM in Pakistan), so we can talk live. For US and Canada clients, work is done while you sleep and is ready to review in the morning.",
+      "For UK clients, my working day overlaps with yours (UK 9 to 5 is 2 to 10 PM in Pakistan), so we can talk live. For US and Canada clients, work is done while you sleep and is ready to review in the morning. For Australian clients, your afternoon overlaps with my morning, so we can talk live then.",
   },
   {
     question: "Who owns the website, automations and ad accounts?",

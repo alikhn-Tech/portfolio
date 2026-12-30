@@ -24,7 +24,7 @@ const STEPS = [
     icon: CodeBracketIcon,
     title: "3. Build in your time zone",
     children:
-      "UK clients get live overlap during your working day. US and Canada clients get work done overnight, ready by morning.",
+      "UK clients get live overlap during your working day. US and Canada clients get work done overnight, ready by morning. Australian clients can talk live in their afternoon.",
   },
   {
     icon: CheckCircleIcon,
@@ -48,8 +48,8 @@ export default function Workflow() {
           variant="lead"
           className="mx-auto w-full !text-gray-500 lg:w-8/12"
         >
-          A clear process for small and mid-sized businesses in the UK, US
-          and Canada: no surprises on price, and you keep full ownership.
+          A clear process for small and mid-sized businesses in the UK, US,
+          Canada and Australia: no surprises on price, and you keep full ownership.
         </Typography>
       </div>
       <div className="container mx-auto grid grid-cols-1 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
